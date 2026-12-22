@@ -4,7 +4,7 @@ R=pathlib.Path(__file__).parent; rd=lambda n:(R/n).read_text(encoding='utf-8')
 img={}; g=R/'img'
 def enc(im,s,q=80):
     b=io.BytesIO(); im.convert('RGB').resize(s,Image.LANCZOS).save(b,'WEBP',quality=q); return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
-if (g/'logo.png').exists(): img['logo']=enc(Image.open(g/'logo.png'),(256,256),88)
+if (g/'logo.png').exists(): LG=Image.open(g/'logo.png').convert('RGB'); LG=LG.crop((97,80,1157,1140)); img['logo']=enc(LG,(256,256),88)
 def clean(c):
     # Reste von Nachbarsymbolen am Rand entfernen, dann eng zuschneiden
     for ax in (1,0):
@@ -38,7 +38,7 @@ for d in ('herbst','mond','zitrus','beere'):
 icon=f'<link rel="icon" href="{img["logo"]}">' if 'logo' in img else ''
 js='\n'.join(['const IMG='+json.dumps(img)+';',rd('core.js').replace("'use strict';","",1),rd('data.js'),rd('app.js')]).replace('</script','<\\/script')
 (R.parent/'JustFood.html').write_text(f'''<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="1.2.0"><title>JustFood</title>{icon}<style>{rd('style.css')}</style></head>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="1.3.0"><title>JustFood</title>{icon}<style>{rd('style.css')}</style></head>
 <body><div id="bg"></div><main id="app"></main><div id="nav"></div><div id="ov"></div><div id="toast" role="status"></div><script>"use strict";
 {js}</script></body></html>''',encoding='utf-8')
 print('ok',len(img),(R.parent/'JustFood.html').stat().st_size)
@@ -50,7 +50,7 @@ h=(R.parent/'JustFood.html').read_text(encoding='utf-8')
 head='<meta name="robots" content="noindex"><meta name="theme-color" content="#1d0f08"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="JustFood"><meta name="format-detection" content="telephone=no"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">'
 h=h.replace('<title>',head+'<title>',1).replace('</script></body></html>',rd('pwa.js')+'</script></body></html>')
 (D/'index.html').write_text(h,encoding='utf-8',newline='\n')
-lg=Image.open(g/'logo.png').convert('RGB')
+lg=LG
 for s in (180,192,512): lg.resize((s,s),Image.LANCZOS).save(D/f'icon-{s}.png')
 mf={'name':'JustFood','short_name':'JustFood','lang':'de','start_url':'./','scope':'./','id':'./','display':'standalone','background_color':'#1d0f08','theme_color':'#1d0f08','icons':[{'src':f'icon-{s}.png','sizes':f'{s}x{s}','type':'image/png'} for s in (192,512)]}
 (D/'manifest.webmanifest').write_text(json.dumps(mf,ensure_ascii=False,indent=1),encoding='utf-8',newline='\n')

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="icon_bg">#430A57</color>
+    <color name="icon_bg">#501553</color>
     <color name="accent">#4B2B66</color>
     <style name="App" parent="android:Theme.DeviceDefault.DayNight">
         <item name="android:windowNoTitle">true</item>
