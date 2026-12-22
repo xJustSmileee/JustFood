@@ -8,7 +8,7 @@ const bar = (v, g, c) => `<div class="bar"><i style="width:${clamp(v / (g || 1) 
 function vToday() {
   const x = day(cur), s = sumOf(cur), g = goalOf(cur), left = g[0] - s[0], b = burnOf(cur), mon = addD(cur, -((dt(cur).getDay() + 6) % 7));
   const glasses = Math.max(Math.ceil(S.set.water / S.set.glass), Math.ceil(x.w / S.set.glass)), full = Math.round(x.w / S.set.glass);
-  return top_(nice(cur), `<button class="ib" data-a="cal" aria-label="Datum wählen">${ic('cal')}</button>`) +
+  return top_(nice(cur) + (cur === iso() ? '<small class="by">Mit Liebe gemacht von<br>der besten Laura der Welt 💛</small>' : ''), `<button class="ib" data-a="cal" aria-label="Datum wählen">${ic('cal')}</button>`) +
   (S.demo ? `<div class="note row"><span class="g">Du siehst Beispieldaten.</span>${lnk('Löschen', 'demoOff')}</div>` : '') +
   `<div class="days">${[0, 1, 2, 3, 4, 5, 6].map(i => { const d = addD(mon, i); return `<button data-a="day" data-v="${d}" class="${d === cur ? 'on' : ''} ${day(d).f.length ? 'has' : ''}" aria-label="${dt(d).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}">${dt(d).toLocaleDateString('de-DE', { weekday: 'short' })}<b>${dt(d).getDate()}</b><i></i></button>` }).join('')}</div>
   <div class="card"><div class="hero"><div class="g num"><div class="big">${fmt(Math.abs(left))}</div><div class="b">${left >= 0 ? 'kcal übrig' : 'kcal über dem Ziel'}</div><div class="sm mut" style="margin-top:10px">${fmt(s[0])} gegessen<br>${fmt(g[0])} Tagesziel${b && S.set.burn ? `<br>davon ${fmt(b)} durch Bewegung` : ''}</div></div>${plate(cur)}</div>
