@@ -131,6 +131,19 @@ burger|Cheeseburger|gericht|260,26,14,11,5.5,1.5,5,1.3|Stück:150
 currywurst|Currywurst|gericht|225,9,10,17,7,0.8,6,2|Portion:220
 sushi|Sushi, gemischt|gericht|150,27,5.5,2,4,0.8,0.4,0.9|8 Stück:220
 lasagne|Lasagne|gericht|140,12,7.5,7,3,1,3.3,0.8|Portion:350
+bolognese|Bolognese-Sauce|gericht|105,5.5,7.5,5.8,3.8,1.2,2.2,0.8|Portion:200
+spagbolo|Spaghetti Bolognese|gericht|135,16.5,7,4.2,2.3,1.5,1.5,0.5|Teller:400
+carbonara|Spaghetti Carbonara|gericht|210,22,8.5,9.5,1,1.2,4.3,0.8|Teller:350
+nudelntomate|Nudeln mit Tomatensauce|gericht|120,21,4,2,3,1.8,0.3,0.5|Teller:400
+chili|Chili con Carne|gericht|110,8.5,8.5,4.3,2.5,3,1.6,0.8|Teller:350
+gulasch|Rindergulasch|gericht|115,4,13,5.2,2,0.7,1.9,0.8|Portion:300
+frikadelle|Frikadelle|gericht|240,8.5,17,15.5,1.5,0.7,5.7,1.4|Stück:100
+schnitzel|Schnitzel, paniert|gericht|235,14,18,12,1,0.8,2.3,1|Stück:180
+kaesespaetzle|Käsespätzle|gericht|220,23,10,9.5,1.5,1.3,5.2,1|Portion:300
+kartoffelpueree|Kartoffelpüree|beilage|85,12.5,2,2.9,1.3,1.4,1.7,0.5|Portion:200
+kartoffelsalat|Kartoffelsalat|gericht|135,14,2,7.6,1.8,1.5,0.8,0.8|Portion:200
+nudelauflauf|Nudelauflauf|gericht|165,18,7.5,6.8,2.3,1.2,3.3,0.8|Portion:350
+huehnersuppe|Hühnersuppe mit Nudeln|gericht|45,4.5,3.8,1.2,0.7,0.5,0.3,0.7|Teller:350
 linsensuppe|Linseneintopf|gericht|75,10,4.8,1.5,1.5,3,0.4,0.8|Teller:350
 sojasauce|Sojasauce|sonst|70,7,9,0,3,0,0,15|EL:15
 senf|Senf|sonst|110,6,6,5.5,4,3.5,0.4,4|TL:8

@@ -167,9 +167,17 @@ function readEAN(ctx, w, h) {
 /* ---------- Offene Lebensmitteldatenbank (nur auf Wunsch) ---------- */
 const OFF = 'https://world.openfoodfacts.org/', OFFF = 'fields=code,product_name,product_name_de,brands,nutriments,serving_quantity';
 function fromOFF(p) {
-  const n = p.nutriments || {}, v = k => num(n[k + '_100g']), kc = v('energy-kcal') || v('energy') / 4.184, name = p.product_name_de || p.product_name;
-  if (!name || !(n['energy-kcal_100g'] != null || n.energy_100g != null)) return null;
+  const n = p.nutriments || {}, v = k => num(n[k + '_100g']), kc = v('energy-kcal') || (v('energy-kj') || v('energy')) / 4.184, name = p.product_name_de || p.product_name;
+  if (!name || !(n['energy-kcal_100g'] != null || n['energy-kj_100g'] != null || n.energy_100g != null)) return null;
+  const br = String((Array.isArray(p.brands) ? p.brands[0] : p.brands) || '').split(',')[0].replace(/^[a-z]{2}:/, '').trim();
   const sv = num(p.serving_quantity);
-  return { id: 'b' + p.code, code: String(p.code), n: name + (p.brands ? ', ' + String(p.brands).split(',')[0] : ''), cat: 'eigene', k: [kc, v('carbohydrates'), v('proteins'), v('fat'), v('sugars'), v('fiber'), v('saturated-fat'), v('salt')], por: sv ? [['Portion', sv]] : [] };
+  return { id: 'b' + p.code, code: String(p.code), n: name + (br && !name.toLowerCase().includes(br.toLowerCase()) ? ', ' + br : ''), cat: 'eigene', k: [kc, v('carbohydrates'), v('proteins'), v('fat'), v('sugars'), v('fiber'), v('saturated-fat'), v('salt')], por: sv ? [['Portion', sv]] : [] };
+}
+// Neue Suche zuerst; die alte weist Anfragen ohne Konto oft ab und dient nur als Reserve
+async function searchOFF(q) {
+  const s = encodeURIComponent(q.replace(/[^\p{L}\p{N}%.,' ]/gu, ' ').replace(/\s+/g, ' ').trim()), seen = new Set(), tidy = l => (l || []).map(fromOFF).filter(f => f && !seen.has(f.id) && seen.add(f.id)).slice(0, 30);
+  if (!s) return [];
+  try { const r = await getJSON('https://search.openfoodfacts.org/search?langs=de&page_size=60&' + OFFF + '&q=' + s); if (!Array.isArray(r.hits)) throw Error('Antwort'); return tidy(r.hits) }
+  catch (e) { const r = await getJSON(OFF + 'cgi/search.pl?action=process&json=1&page_size=40&search_simple=1&search_terms=' + s + '&' + OFFF); return tidy(r.products) }
 }
 async function getJSON(u) { const c = new AbortController(), t = setTimeout(() => c.abort(), 12000); try { const r = await fetch(u, { signal: c.signal }); if (!r.ok && r.status !== 404) throw Error(r.status); return await r.json() } finally { clearTimeout(t) } }

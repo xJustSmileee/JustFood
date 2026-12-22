@@ -38,7 +38,7 @@ for d in ('herbst','mond','zitrus','beere'):
 icon=f'<link rel="icon" href="{img["logo"]}">' if 'logo' in img else ''
 js='\n'.join(['const IMG='+json.dumps(img)+';',rd('core.js').replace("'use strict';","",1),rd('data.js'),rd('app.js')]).replace('</script','<\\/script')
 (R.parent/'JustFood.html').write_text(f'''<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="1.3.3"><title>JustFood</title>{icon}<style>{rd('style.css')}</style></head>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="1.3.4"><title>JustFood</title>{icon}<style>{rd('style.css')}</style></head>
 <body><div id="bg"></div><main id="app"></main><div id="nav"></div><div id="ov"></div><div id="toast" role="status"></div><script>"use strict";
 {js}</script></body></html>''',encoding='utf-8')
 print('ok',len(img),(R.parent/'JustFood.html').stat().st_size)
