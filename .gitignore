@@ -1,0 +1,9 @@
+*.jks
+keystore.properties
+local.properties
+env.bat
+build/
+.gradle/
+__pycache__/
+*.apk
+*.zip

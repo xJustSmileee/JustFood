@@ -1,0 +1,15 @@
+﻿JUSTFOOD AUF DEIN HANDY BRINGEN
+
+1. Entpacke diese ZIP. Doppelklicke auf APK-BAUEN.bat und warte, bis "Fertig!" erscheint.
+2. Verbinde dein Handy per USB. Kopiere JustFood.apk in den Ordner "Download" auf dem Handy.
+3. Öffne auf dem Handy "Eigene Dateien", dann "Download", und tippe JustFood.apk an.
+   Erlaube die Installation, wenn das Handy fragt. Tippe auf Installieren oder Aktualisieren.
+4. Fertig. Den entpackten Ordner auf dem PC kannst du löschen.
+
+WICHTIG
+- Kopiere den Ordner C:\AndroidTools\JustFood-Schluessel auf einen USB-Stick.
+  Ohne diesen Schlüssel kannst du JustFood später nicht aktualisieren, ohne deine Daten zu verlieren.
+- Lösche C:\AndroidTools nicht.
+- Damit Erinnerungen pünktlich kommen: Einstellungen > Akku > Hintergrundnutzung >
+  "Nie in Standby versetzte Apps" > JustFood hinzufügen.
+- Sichere deine Einträge ab und zu in JustFood: Profil > Daten sichern.

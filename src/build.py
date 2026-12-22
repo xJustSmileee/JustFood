@@ -1,0 +1,59 @@
+import base64,io,json,pathlib
+from PIL import Image
+R=pathlib.Path(__file__).parent; rd=lambda n:(R/n).read_text(encoding='utf-8')
+img={}; g=R/'img'
+def enc(im,s,q=80):
+    b=io.BytesIO(); im.convert('RGB').resize(s,Image.LANCZOS).save(b,'WEBP',quality=q); return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
+if (g/'logo.png').exists(): img['logo']=enc(Image.open(g/'logo.png'),(256,256),88)
+def clean(c):
+    # Reste von Nachbarsymbolen am Rand entfernen, dann eng zuschneiden
+    for ax in (1,0):
+        m=c.split()[3].point(lambda a:255 if a>40 else 0); L=m.size[ax]
+        p=[sum(m.crop((0,i,m.width,i+1) if ax else (i,0,i+1,m.height)).histogram()[255:]) for i in range(L)]
+        runs=[]; s=None
+        for i,v in enumerate(p+[0]):
+            if v and s is None: s=i
+            if not v and s is not None: runs.append((s,i,sum(p[s:i]))); s=None
+        big=max(r[2] for r in runs); k=[r for r in runs if r[2]>big*.06 or (r[0]>L*.08 and r[1]<L*.92)]
+        x,y=k[0][0],k[-1][1]; c=c.crop((0,x,c.width,y) if ax else (x,0,y,c.height))
+    return c
+n=1
+for f in ('rezepte1.png','rezepte2.png','rezepte3.png'):
+    if (g/f).exists():
+        im=Image.open(g/f); w,h=im.size
+        for y in range(3):
+            for x in range(3):
+                if n<=21:
+                    m=w*.006; img[f'r{n}']=enc(im.crop((int(x*w/3+m),int(y*h/3+m),int((x+1)*w/3-m),int((y+1)*h/3-m))),(360,360))
+                n+=1
+    else: n+=9
+for d in ('herbst','mond','zitrus','beere'):
+    if (g/f'{d}-a.png').exists():
+        im=Image.open(g/f'{d}-a.png'); w=800; img[f'bg-{d}']=enc(im,(w,round(im.height*w/im.width)),80)
+    if (g/f'{d}-ic.png').exists():
+        im=Image.open(g/f'{d}-ic.png').convert('RGBA'); cw,ch=im.width/4,im.height/3
+        for i in range(12):
+            c=im.crop((round(i%4*cw),round(i//4*ch),round((i%4+1)*cw),round((i//4+1)*ch))); c=clean(c); s=max(c.size); q=Image.new('RGBA',(s,s),(0,0,0,0)); q.paste(c,((s-c.width)//2,(s-c.height)//2))
+            o=io.BytesIO(); q.resize((144,144),Image.LANCZOS).save(o,'WEBP',quality=84); img[f'ic-{d}-{i}']='data:image/webp;base64,'+base64.b64encode(o.getvalue()).decode()
+icon=f'<link rel="icon" href="{img["logo"]}">' if 'logo' in img else ''
+js='\n'.join(['const IMG='+json.dumps(img)+';',rd('core.js').replace("'use strict';","",1),rd('data.js'),rd('app.js')]).replace('</script','<\\/script')
+(R.parent/'JustFood.html').write_text(f'''<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="1.2.0"><title>JustFood</title>{icon}<style>{rd('style.css')}</style></head>
+<body><div id="bg"></div><main id="app"></main><div id="nav"></div><div id="ov"></div><div id="toast" role="status"></div><script>"use strict";
+{js}</script></body></html>''',encoding='utf-8')
+print('ok',len(img),(R.parent/'JustFood.html').stat().st_size)
+
+# Web-App fuer iPhone (GitHub Pages)
+import hashlib
+D=R.parent/'docs'; D.mkdir(exist_ok=True)
+h=(R.parent/'JustFood.html').read_text(encoding='utf-8')
+head='<meta name="robots" content="noindex"><meta name="theme-color" content="#1d0f08"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="JustFood"><meta name="format-detection" content="telephone=no"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">'
+h=h.replace('<title>',head+'<title>',1).replace('</script></body></html>',rd('pwa.js')+'</script></body></html>')
+(D/'index.html').write_text(h,encoding='utf-8',newline='\n')
+lg=Image.open(g/'logo.png').convert('RGB')
+for s in (180,192,512): lg.resize((s,s),Image.LANCZOS).save(D/f'icon-{s}.png')
+mf={'name':'JustFood','short_name':'JustFood','lang':'de','start_url':'./','scope':'./','id':'./','display':'standalone','background_color':'#1d0f08','theme_color':'#1d0f08','icons':[{'src':f'icon-{s}.png','sizes':f'{s}x{s}','type':'image/png'} for s in (192,512)]}
+(D/'manifest.webmanifest').write_text(json.dumps(mf,ensure_ascii=False,indent=1),encoding='utf-8',newline='\n')
+sw=rd('sw.js'); hs=hashlib.sha256((h+sw+json.dumps(mf)).encode()).hexdigest()[:12]
+(D/'sw.js').write_text(sw.replace('__HASH__',hs),encoding='utf-8',newline='\n'); (D/'.nojekyll').write_text('')
+print('Web-App',hs)
