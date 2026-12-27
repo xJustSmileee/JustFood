@@ -6,6 +6,10 @@
    Erlaube die Installation, wenn das Handy fragt. Tippe auf Installieren oder Aktualisieren.
 4. Fertig. Den entpackten Ordner auf dem PC kannst du löschen.
 
+SPÄTERE UPDATES
+JustFood sucht beim Öffnen selbst nach neuen Versionen. Tippe auf Ansehen und dann auf
+"Jetzt aktualisieren". Das PC-Kopieren ist nicht mehr nötig. Lösche JustFood vorher nie.
+
 WICHTIG
 - Kopiere den Ordner C:\AndroidTools\JustFood-Schluessel auf einen USB-Stick.
   Ohne diesen Schlüssel kannst du JustFood später nicht aktualisieren, ohne deine Daten zu verlieren.

@@ -6,7 +6,7 @@ Privates Ernährungstagebuch mit Fasten, 85 Rezepten (Abneigungen lassen sich au
 
 - `docs/`: fertige Web-App. Jede Änderung auf `main` wird veröffentlicht, die App aktualisiert sich selbst.
 - `src/`: Quelltext. `python src/build.py` baut `docs/` und `JustFood.html` neu.
-- `JustFood-App/`: Android-Projekt.
+- `JustFood-App/`: Android-Projekt. Die App liest `docs/android.json` und lädt neue Versionen aus den GitHub-Releases. Nach dem Bauen der APK: `python src/android-release.py "Was ist neu"`.
 
 Produktdaten: Open Food Facts (ODbL).
 

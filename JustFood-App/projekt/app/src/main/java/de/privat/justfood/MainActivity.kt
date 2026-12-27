@@ -86,6 +86,7 @@ class MainActivity : Activity() {
                 return try { startActivityForResult(i, 1); true } catch (e: Exception) { files = null; false }
             }
         }
+        Updates.report = { o -> runOnUiThread { if (o.optString("s") != "laden") window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); if (!isDestroyed) web.evaluateJavascript("window.justfoodUpdate&&justfoodUpdate($o)", null) } }
         web.loadUrl(START)
     }
 
@@ -114,6 +115,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        Updates.report = null
         root.removeAllViews()
         web.destroy()
         super.onDestroy()
@@ -155,6 +157,23 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun setReminders(json: String) {
             try { Alarms.replace(applicationContext, json) } catch (e: Exception) { android.util.Log.e("JustFood", "Alarme", e) }
+        }
+
+        @JavascriptInterface
+        fun updateCheck() = Updates.check(applicationContext)
+
+        @JavascriptInterface
+        fun updateAllowed(): Boolean = Updates.allowed(applicationContext)
+
+        @JavascriptInterface
+        fun updateAllow() = runOnUiThread {
+            try { startActivity(Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName"))) } catch (e: Exception) { android.util.Log.w("JustFood", "Einstellung", e) }
+        }
+
+        @JavascriptInterface
+        fun updateGet() = runOnUiThread {
+            window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            Updates.fetch(applicationContext)
         }
 
         @JavascriptInterface

@@ -78,7 +78,7 @@ object Alarms {
         c.getSystemService(NotificationManager::class.java).createNotificationChannel(ch)
     }
 
-    private fun show(c: Context, o: JSONObject) {
+    fun show(c: Context, o: JSONObject) {
         channel(c)
         val open = PendingIntent.getActivity(
             c, 0, Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
@@ -101,5 +101,12 @@ class AlarmReceiver : BroadcastReceiver() {
 }
 
 class BootReceiver : BroadcastReceiver() {
-    override fun onReceive(c: Context, i: Intent) = Alarms.scheduleAll(c)
+    override fun onReceive(c: Context, i: Intent) {
+        Alarms.scheduleAll(c)
+        val p = c.getSharedPreferences("update", Context.MODE_PRIVATE)
+        if (i.action == Intent.ACTION_MY_PACKAGE_REPLACED && p.getBoolean("neu", false)) {
+            p.edit().clear().commit()
+            Alarms.show(c, JSONObject().put("id", 95).put("title", "JustFood ist aktualisiert").put("text", "Tippe hier, um die App wieder zu öffnen."))
+        }
+    }
 }
