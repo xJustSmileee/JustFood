@@ -14,4 +14,8 @@ Foto-Erkennung: läuft komplett auf dem Gerät. Modell SigLIP 2 (Google, Apache-
 
 Neue Gerichte: in `src/gerichte.txt` eintragen (letztes Feld: englischer Name), dann mit den Skripten in `src/ki/` die Datei `namen.json` neu berechnen. Dafür braucht man `text_model_int8.onnx` und `tokenizer.json` aus onnx-community/siglip2-base-patch16-224-ONNX im Unterordner `modell`.
 
-Mengen- und Kalorienschätzung: `src/ki/menge.json`, trainiert mit 2.704 gewogenen Tellern aus Nutrition5k (Google Research, CC BY 4.0) mit den Skripten 3 bis 5 in `src/ki/`. Auf 490 nicht trainierten Tellern liegt der Kalorienfehler bei rund einem Drittel. Jedes Gerät lernt zusätzlich aus den eigenen Einträgen (Feld `ki` im Speicher, nur Zahlen, keine Fotos).
+Mengen- und Kalorienschätzung: `src/ki/menge.json`, trainiert mit Nutrition5k (Google Research, CC BY 4.0) und Food Portion Benchmark (ISSAI, CC BY-NC 4.0, also nur nicht kommerziell). Skripte 3 bis 7 in `src/ki/`. Kalorienfehler auf ungesehenen Gerichten: rund 46 % bei Handyfotos (vorher 72 %), rund 32 % bei Kantinentellern. Die Kalorien der Handyfotos sind aus Gewicht mal Richtwert berechnet.
+
+Deutsche Gerichte: `namen.json` wurde mit 264 freien Fotos von Wikimedia Commons angepasst (Skript 8, Urheber in `src/ki/bildnachweis.txt`). Nach einer Neuberechnung mit Skript 1 und 2 muss Skript 8 noch einmal laufen.
+
+Jedes Gerät lernt zusätzlich aus den eigenen Einträgen (Feld `ki` im Speicher, nur Zahlen, keine Fotos).

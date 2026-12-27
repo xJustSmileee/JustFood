@@ -1,7 +1,8 @@
 Essens-Erkennung in JustFood
 
 essen.onnx: Bildteil von google/siglip2-base-patch16-224 (Google, Apache-2.0), nach ONNX umgewandelt von onnx-community (vision_model_q4.onnx). Unveraendert, nur umbenannt.
-Mengen-Schaetzung: trainiert mit Nutrition5k (Google Research, CC BY 4.0, https://github.com/google-research-datasets/Nutrition5k).
+Mengen-Schaetzung: trainiert mit Nutrition5k (Google Research, CC BY 4.0, https://github.com/google-research-datasets/Nutrition5k) und Food Portion Benchmark (ISSAI, CC BY-NC 4.0, nicht kommerziell, https://huggingface.co/datasets/issai/Food_Portion_Benchmark).
+Deutsche Gerichte: Erkennung mit freien Fotos von Wikimedia Commons angepasst, Urheber siehe https://github.com/xJustSmileee/JustFood/blob/main/src/ki/bildnachweis.txt
 ort.*: onnxruntime-web 1.31.1 (Microsoft, MIT). Unveraendert, nur umbenannt.
 
 ===== MIT License (onnxruntime) =====
