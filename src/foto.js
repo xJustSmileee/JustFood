@@ -30,23 +30,27 @@ const kiPack = e => { let m = 0; for (const x of e) m = Math.max(m, Math.abs(x))
 const kiMem = new Map(), kiOpen = t => { let r = kiMem.get(t); if (!r) { try { const q = new Int8Array(Uint8Array.from(atob(t), c => c.charCodeAt(0)).buffer), f = Float32Array.from(q), n = Math.hypot(...f); r = q.length === KIN.d && n ? f.map(x => x / n) : new Float32Array(KIN.d) } catch (e) { r = new Float32Array(KIN.d) } kiMem.set(t, r) } return r };
 const dot = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s };
 const kiNear = s => 1 / (1 + Math.exp((KIG.mid - s) / KIG.wid));
-function kiLearn(id, g, b, c, code) {
-  if (!(g > 0) || !(b > 0)) return; S.ki.push({ i: id, g: Math.round(g), b: Math.round(b), c: c ? 1 : 0, e: code });
-  const same = S.ki.filter(x => x.i === id); if (same.length > 12) S.ki.splice(S.ki.indexOf(same[0]), 1); while (S.ki.length > 300) S.ki.shift();
+// Worin das Essen ist. Zahl = wie stark das Bild zählt: ohne Teller fehlt der Größenvergleich, dann zählt die übliche Portion mehr
+const FOT = 'Was isst du?', FOO = { t: ['Teller', 1], s: ['Schüssel', 1], h: ['Hand', .3], b: ['Becher', .3], v: ['Verpackung', .3] };
+const foGuess = f => { for (let i = S.ki.length; i--;) if (S.ki[i].i === f.id && FOO[S.ki[i].o]) return S.ki[i].o; return f.liq ? 'b' : /suppe|eintopf|müsli|bowl|haferbrei|cornflakes|milchreis|grießbrei/i.test(f.n) ? 's' : 't' };
+function kiLearn(id, g, b, c, code, o) {
+  if (!(g > 0) || !(b > 0)) return; S.ki.push({ i: id, g: Math.round(g), b: Math.round(b), c: c ? 1 : 0, o, e: code });
+  const same = S.ki.filter(x => x.i === id && x.o === o); if (same.length > 12) S.ki.splice(S.ki.indexOf(same[0]), 1); while (S.ki.length > 300) S.ki.shift();
 }
 // Menge: gelernte Schätzung aus dem Bild, gemischt mit der üblichen Portion und deinen eigenen Korrekturen
 const foTyp = f => f.por[0] ? f.por[0][1] : 100;
-function kiGram(f, est, share = 1, dens = f.k[0]) {
-  const typ = foTyp(f); if (f.liq) return typ; const g = Math.exp((1 - KIG.al) * Math.log(est.g) + KIG.al * Math.log(est.kcal / Math.max(.1, dens / 100)));
-  return Math.exp(KIG.mix * Math.log(clamp(g * share, typ * (typ < 200 ? KIG.lo : .3), typ * (typ < 200 ? KIG.hi : 2))) + (1 - KIG.mix) * Math.log(typ));
+function kiGram(f, est, share = 1, dens = f.k[0], o = 't') {
+  const typ = foTyp(f), mix = KIG.mix * FOO[o][1]; if (f.liq) return typ; const g = Math.exp((1 - KIG.al) * Math.log(est.g) + KIG.al * Math.log(est.kcal / Math.max(.1, dens / 100)));
+  return Math.exp(mix * Math.log(clamp(g * share, typ * (typ < 200 ? KIG.lo : .3), typ * (typ < 200 ? KIG.hi : 2))) + (1 - mix) * Math.log(typ));
 }
-function kiOwn(id, b) {
-  let s = 0, n = 0, a = 0, m = 0, us = 0; const v = x => clamp(Math.log(x.g / x.b), -1.2, 1.2), w = x => x.c ? 1 : .25, l = S.ki.filter(x => x.g > 0 && x.b > 0);
+// Jede Art lernt für sich, ältere Einträge ohne Angabe gelten für alle
+function kiOwn(id, b, o) {
+  let s = 0, n = 0, a = 0, m = 0, us = 0; const v = x => clamp(Math.log(x.g / x.b), -1.2, 1.2), w = x => x.c ? 1 : .25, l = S.ki.filter(x => x.g > 0 && x.b > 0 && (!x.o || x.o === o));
   for (const x of l) { s += v(x) * w(x); n += w(x) } const all = s / (n + 5);
   for (const x of l) if (x.i === id) { a += (v(x) - all) * w(x); m += w(x); us += Math.log(x.g) * w(x) } if (!m) return b * Math.exp(all);
   const u = .8 * m / (m + 1); return Math.exp((1 - u) * (Math.log(b) + all + a / (m + .5)) + u * us / m);
 }
-const foAuto = () => { const ids = Object.keys(FO.s), tot = ids.reduce((s, i) => s + (food(i).liq ? 0 : foTyp(food(i))), 0) || 1, dens = ids.reduce((s, i) => s + (food(i).liq ? 0 : foTyp(food(i)) * food(i).k[0]), 0) / tot; for (const i of ids) { const f = food(i), b = kiGram(f, FO.est, foTyp(f) / tot, dens); FO.b[i] = b; if (!FO.man[i]) { const g = kiOwn(i, b); FO.s[i] = g < 40 ? Math.max(1, Math.round(g)) : Math.round(g / 5) * 5 } } };
+const foAuto = () => { const ids = Object.keys(FO.s); if (!FO.om && ids.length) FO.o = foGuess(food(ids.find(i => !food(i).liq) || ids[0])); const tot = ids.reduce((s, i) => s + (food(i).liq ? 0 : foTyp(food(i))), 0) || 1, dens = ids.reduce((s, i) => s + (food(i).liq ? 0 : foTyp(food(i)) * food(i).k[0]), 0) / tot; for (const i of ids) { const f = food(i), b = kiGram(f, FO.est, foTyp(f) / tot, dens, FO.o); FO.b[i] = b; if (!FO.man[i]) { const g = kiOwn(i, b, FO.o); FO.s[i] = g < 40 ? Math.max(1, Math.round(g)) : Math.round(g / 5) * 5 } } };
 function kiVec() {
   if (kiV) return kiV; const b = Uint8Array.from(atob(KIN.q), c => c.charCodeAt(0)), q = new Int8Array(b.buffer), d = KIN.d; kiV = [];
   for (let i = 0; i < q.length; i += d) { const r = Float32Array.from(q.subarray(i, i + d)), n = Math.hypot(...r); kiV.push(r.map(x => x / n)) } return kiV;
@@ -72,9 +76,9 @@ let FOP = null;
 const foTxt = () => '≈ ' + fmt(Math.round(foSum()[0] / 5) * 5) + ' kcal', foRange = () => { const k = foSum()[0], h = Object.keys(FO.s).every(i => FO.man[i]) ? 1.15 : KIG.r, r = x => fmt(Math.round(x / 10) * 10); return `wahrscheinlich ${r(k / h)} bis ${r(k * h)}` };
 const foSum = () => Object.entries(FO.s).reduce((s, [id, g]) => add(s, mul(food(id).k, g / 100)), zero());
 function foOpen() {
-  open('Was ist auf dem Teller?', () => {
+  open(FOT, () => {
     const on = Object.keys(FO.s), l = FO.l.filter(food).slice(0, FO.all ? 8 : 5);
-    return `<img src="${FO.img}" alt="Dein Foto" style="width:100%;max-height:200px;object-fit:cover;border-radius:18px;display:block;margin-bottom:12px">${FO.food ? '' : '<div class="note">Auf dem Foto erkenne ich kein Essen. Fotografiere am besten nur den Teller, von schräg oben.</div>'}${on.length ? `<div class="note fe"><span class="mut">Geschätzt</span><b id="fek">${foTxt()}</b><span class="mut" id="fer">${foRange()}</span></div>` : ''}<p class="mut sm" style="margin-bottom:4px">${on.length ? 'Stimmt das? Sonst ändere Gericht oder Menge. JustFood lernt daraus.' : 'Tippe an, was auf dem Teller ist. Du kannst mehrere wählen.'}</p>` +
+    return `<img src="${FO.img}" alt="Dein Foto" style="width:100%;max-height:200px;object-fit:cover;border-radius:18px;display:block;margin-bottom:12px">${FO.food ? '' : '<div class="note">Auf dem Foto erkenne ich kein Essen. Fotografiere am besten nur dein Essen, von schräg oben.</div>'}${on.length ? `<div class="note fe"><span class="mut">Geschätzt</span><b id="fek">${foTxt()}</b><span class="mut" id="fer">${foRange()}</span></div>` : ''}${on.length ? `<p class="mut sm" id="fol" style="margin-bottom:6px">Worin ist dein Essen?</p><div class="fp fw" role="group" aria-labelledby="fol">${Object.entries(FOO).map(([k, [t]]) => `<button data-a="foO" data-v="${k}" aria-pressed="${FO.o === k}" class="${FO.o === k ? 'on' : ''}">${t}</button>`).join('')}</div>${FO.o === 'v' ? `<div class="note">Mit dem Barcode wird es viel genauer.<div style="height:8px"></div>${btn('Barcode scannen', 'foScan', '', 's')}</div>` : ''}` : ''}<p class="mut sm" style="margin-bottom:4px">${on.length ? 'Stimmt das? Sonst ändere Gericht oder Menge. JustFood lernt daraus.' : 'Tippe an, was du isst. Du kannst mehrere wählen.'}</p>` +
     l.map(id => { const f = food(id), g = FO.s[id], un = f.liq ? 'ml' : 'g'; return `<div class="fo${g != null ? ' on' : ''}"><button class="it" data-a="foT" data-v="${id}" aria-pressed="${g != null}"><span class="g t">${esc(f.n)}</span><span class="num mut" id="fk-${id}">${g != null ? fmt(f.k[0] * g / 100) + ' kcal' : fmt(f.k[0]) + ' kcal je 100 ' + un}</span><span class="ck">${g != null ? '✓' : ''}</span></button>${g != null ? `<div class="fp">${foPor(f).map(([t, w]) => `<button data-a="foP" data-v="${id}|${w}" class="${Math.abs(w - g) < .01 ? 'on' : ''}">${t}</button>`).join('')}<label><input inputmode="decimal" data-i="foG" data-id="${id}" value="${fmt(g).replace(/\./g, '')}" aria-label="Menge ${esc(f.n)}">${un}</label></div>` : ''}</div>` }).join('') +
     (FO.all ? '' : `<button class="it" data-a="foAll"><span class="g mut">Weitere Vorschläge</span><span class="mut">›</span></button>`) +
     `<div id="fs" style="margin-top:12px">${on.length ? nutBox(foSum()) : ''}</div>` + (on.length ? sel('Mahlzeit', 'fom', MEALS, mealSel).replace('<select', '<select data-i="ms"') + btn('Eintragen', 'foSave') + '<div style="height:8px"></div>' : '') +
@@ -84,11 +88,11 @@ async function foUse(src, w, h) {
   const c = document.createElement('canvas'), k = Math.min(1, 640 / Math.max(w, h)); c.width = Math.max(1, w * k | 0); c.height = Math.max(1, h * k | 0); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
   const img = c.toDataURL('image/jpeg', .8), m = $('#fm0'), b = $('#fob'), me = sheets[sheets.length - 1]; if (m) m.textContent = 'Ich schaue mir dein Essen an …'; if (b) b.disabled = true;
   await new Promise(r => setTimeout(r, 60));
-  try { const r = await kiSee(src, w, h); if (sheets[sheets.length - 1] !== me) return; FO = { img, l: r.l, food: r.food, est: r.est, code: r.code, s: {}, b: {}, man: {}, all: false }; if (r.food) { FO.s[r.l[0]] = 1; foAuto() } close(); foOpen() }
+  try { const r = await kiSee(src, w, h); if (sheets[sheets.length - 1] !== me) return; FO = { img, l: r.l, food: r.food, est: r.est, code: r.code, o: 't', s: {}, b: {}, man: {}, all: false }; if (r.food) { FO.s[r.l[0]] = 1; foAuto() } close(); foOpen() }
   catch (e) { console.warn('Foto', e); if (sheets[sheets.length - 1] === me) { if (m) m.textContent = 'Das Foto ließ sich nicht auswerten. Schließe JustFood einmal ganz und versuche es dann noch einmal.'; if (b) b.disabled = false } }
 }
 async function foCam() {
-  open('Essen fotografieren', `<video id="cam" playsinline muted style="aspect-ratio:1"></video><p class="mut sm" id="fm0" style="margin:10px 0">Nur den Teller ins Bild, von schräg oben und bei gutem Licht.</p><button class="btn" id="fob" data-a="foShot" disabled>Foto machen</button><label class="btn s" style="margin-top:8px">Foto auswählen<input type="file" accept="image/*" data-i="foF" hidden></label>`, { off: camOff });
+  open('Essen fotografieren', `<video id="cam" playsinline muted style="aspect-ratio:1"></video><p class="mut sm" id="fm0" style="margin:10px 0">Nur dein Essen ins Bild, von schräg oben und bei gutem Licht.</p><button class="btn" id="fob" data-a="foShot" disabled>Foto machen</button><label class="btn s" style="margin-top:8px">Foto auswählen<input type="file" accept="image/*" data-i="foF" hidden></label>`, { off: camOff });
   const me = sheets[sheets.length - 1]; kiLoad().catch(() => {});
   try {
     const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } } }), v = $('#cam');
@@ -98,7 +102,7 @@ async function foCam() {
 Object.assign(A, {
   foto: async () => {
     if (KIOFF) return toast('Die Foto-Erkennung geht nur in der App.');
-    if (FO && sheets.length && sheets[sheets.length - 1].title === 'Was ist auf dem Teller?') close();
+    if (FO && sheets.length && sheets[sheets.length - 1].title === FOT) close();
     if (await kiHas()) return foCam();
     open('Essen erkennen', `<p style="margin-bottom:12px">Fotografiere dein Essen, und JustFood schlägt passende Gerichte vor. Danach wählst du nur noch die Portion.</p><div class="note">Dafür lädt JustFood einmal ${KIMB} MB, am besten im WLAN. Danach geht es auch ohne Internet. Deine Fotos bleiben auf diesem Gerät.</div><div id="kp" hidden>${bar(0, 1, 'var(--leaf)')}<p class="mut sm" id="kt" role="status" style="margin:8px 0 12px"></p></div><button class="btn" id="kb" data-a="kiGet">Jetzt laden (${KIMB} MB)</button>`);
   },
@@ -110,14 +114,16 @@ Object.assign(A, {
   foShot: () => { const v = $('#cam'); if (!v || !v.videoWidth) return; const s = Math.min(v.videoWidth, v.videoHeight), c = document.createElement('canvas'); c.width = c.height = s; c.getContext('2d').drawImage(v, (v.videoWidth - s) / 2, (v.videoHeight - s) / 2, s, s, 0, 0, s, s); v.pause(); foUse(c, s, s).then(() => { const q = $('#cam'); if (q && cam) q.play().catch(() => {}) }) },
   foT: id => { if (FO.s[id] != null) { delete FO.s[id]; delete FO.man[id] } else FO.s[id] = 1; foAuto(); drawSheet(true) },
   foP: v => { const [id, g] = v.split('|'); FO.s[id] = +g; FO.man[id] = 1; drawSheet(true) },
+  foO: o => { FO.o = o; FO.om = 1; foAuto(); drawSheet(true) },
+  foScan: () => { const p = FO; close(); if (!sheets.length) openAdd(mealSel); FOP = { est: p.est, code: p.code, o: 'v', sheet: sheets[sheets.length - 1] }; A.scan() },
   foAll: () => { FO.all = true; drawSheet(true) },
-  foSearch: () => { const p = FO; close(); if (!sheets.length) openAdd(mealSel); FOP = { est: p.est, code: p.code, sheet: sheets[sheets.length - 1] }; const q = $('#fq'); if (q) q.focus() },
-  foSave: () => { const l = Object.entries(FO.s).filter(q => q[1] > 0); if (!l.length) return toast('Bitte gib eine Menge ein.'); for (const [id, g] of l) { const f = food(id); put(cur, mealSel, f.n, fmt(g) + (f.liq ? ' ml' : ' g'), mul(f.k, g / 100), { fid: id, a: g, u: -1, g }); kiLearn(id, g, FO.b[id], FO.man[id], FO.code) } FO = null; close(true); upd(); toast(l.length > 1 ? l.length + ' Einträge gespeichert' : 'Eingetragen') }
+  foSearch: () => { const p = FO; close(); if (!sheets.length) openAdd(mealSel); FOP = { est: p.est, code: p.code, o: p.om ? p.o : null, sheet: sheets[sheets.length - 1] }; const q = $('#fq'); if (q) q.focus() },
+  foSave: () => { const l = Object.entries(FO.s).filter(q => q[1] > 0); if (!l.length) return toast('Bitte gib eine Menge ein.'); for (const [id, g] of l) { const f = food(id); put(cur, mealSel, f.n, fmt(g) + (f.liq ? ' ml' : ' g'), mul(f.k, g / 100), { fid: id, a: g, u: -1, g }); kiLearn(id, g, FO.b[id], FO.man[id], FO.code, f.liq ? 'b' : FO.o) } FO = null; close(true); upd(); toast(l.length > 1 ? l.length + ' Einträge gespeichert' : 'Eingetragen') }
 });
 // Selbst gesuchtes Lebensmittel mit dem Foto verknüpfen, damit es beim nächsten Mal vorgeschlagen wird
-const foodSave0 = A.foodSave; A.foodSave = (...a) => { const p = FOP, x = FX, g = x.g(); if (p && !x.e && sheets.includes(p.sheet) && g > 0) { kiLearn(x.f.id, g, kiGram(x.f, p.est), true, p.code); FOP = null } return foodSave0(...a) };
+const foodSave0 = A.foodSave; A.foodSave = (...a) => { const p = FOP, x = FX, g = x.g(), ok = p && !x.e && sheets.includes(p.sheet) && g > 0, r = foodSave0(...a); if (ok) { FOP = null; if (food(x.f.id)) { const o = p.o || foGuess(x.f); kiLearn(x.f.id, g, kiGram(x.f, p.est, 1, x.f.k[0], o), true, p.code, o); save() } } return r };
 Object.assign(A, {
-  kiInfo: () => open('Foto-KI', () => { const n = S.ki.length, k = new Set(S.ki.map(x => x.i)).size; return `<p style="margin-bottom:12px">Die Foto-KI läuft nur auf diesem Gerät. Sie wurde mit ${fmt(KIG.n)} Fotos von gewogenem Essen trainiert und lernt aus jedem Foto, das du einträgst.</p><div class="note"><b>${n ? `Gelernt aus ${n} ${n === 1 ? 'Eintrag' : 'Einträgen'}, ${k} ${k === 1 ? 'Gericht' : 'verschiedene Gerichte'}` : 'Noch nichts gelernt'}</b><br><span class="mut">Am meisten lernt sie, wenn du ab und zu wiegst und die Gramm einträgst.</span></div><p class="mut sm" style="margin-bottom:12px">Gespeichert werden nur Zahlen, keine Fotos. Das Gelernte ist in deiner Sicherung enthalten.</p>${n ? btn('Gelerntes löschen', 'kiWipe', '', 'd') : ''}<p class="mut sm" style="margin-top:14px">Trainingsdaten: Nutrition5k (Google Research, CC BY 4.0), Food Portion Benchmark (ISSAI, CC BY-NC 4.0) und Fotos von Wikimedia Commons (freie Lizenzen).</p>` }),
+  kiInfo: () => open('Foto-KI', () => { const n = S.ki.length, k = new Set(S.ki.map(x => x.i)).size; return `<p style="margin-bottom:12px">Die Foto-KI läuft nur auf diesem Gerät. Sie wurde mit ${fmt(KIG.n)} Fotos von gewogenem Essen trainiert und lernt aus jedem Foto, das du einträgst. Mengen lernt sie für Teller, Schüssel, Hand, Becher und Verpackung getrennt.</p><div class="note"><b>${n ? `Gelernt aus ${n} ${n === 1 ? 'Eintrag' : 'Einträgen'}, ${k} ${k === 1 ? 'Gericht' : 'verschiedene Gerichte'}` : 'Noch nichts gelernt'}</b><br><span class="mut">Am meisten lernt sie, wenn du ab und zu wiegst und die Gramm einträgst.</span></div><p class="mut sm" style="margin-bottom:12px">Gespeichert werden nur Zahlen, keine Fotos. Das Gelernte ist in deiner Sicherung enthalten.</p>${n ? btn('Gelerntes löschen', 'kiWipe', '', 'd') : ''}<p class="mut sm" style="margin-top:14px">Trainingsdaten: Nutrition5k (Google Research, CC BY 4.0), Food Portion Benchmark (ISSAI, CC BY-NC 4.0) und Fotos von Wikimedia Commons (freie Lizenzen).</p>` }),
   kiWipe: () => ask('Gelerntes löschen?', 'Die Foto-KI fängt wieder von vorn an. Dein Tagebuch bleibt unverändert.', () => { S.ki = []; kiMem.clear(); close(); upd(); toast('Gelerntes gelöscht') })
 });
 Object.assign(I, {
