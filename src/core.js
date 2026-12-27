@@ -18,9 +18,9 @@ const mul = (a, f) => a.map(x => x * f);
 
 /* ---------- Speicher ---------- */
 const KEY = 'justfood.v1';
-const fresh = () => ({ v: 1, p: null, days: {}, body: [], foods: [], fav: [], recs: [], favR: [], tpl: [], fast: { plan: '16', start: null, hist: [] }, plan: null, shop: [], set: { theme: 'auto', design: 'herbst', dz: 1, burn: true, online: true, wk: [100, 100, 100, 100, 100, 100, 100], water: 2000, glass: 250, rem: { f: '', m: '', a: '', w: '', k: '' } } });
+const fresh = () => ({ v: 1, p: null, days: {}, body: [], foods: [], fav: [], recs: [], favR: [], tpl: [], fast: { plan: '16', start: null, hist: [] }, plan: null, shop: [], ki: [], set: { theme: 'auto', design: 'herbst', dz: 1, burn: true, online: true, wk: [100, 100, 100, 100, 100, 100, 100], water: 2000, glass: 250, rem: { f: '', m: '', a: '', w: '', k: '' } } });
 // Aeltere Daten ohne dz bekommen einmalig das Standard-Design, eine spaetere Wahl bleibt erhalten
-const merge = o => { const f = fresh(), s = { ...f, ...o, set: { ...f.set, ...o.set }, fast: { ...f.fast, ...o.fast } }; if (!(o.set && o.set.dz) && !s.set.design) s.set.design = 'herbst'; return s };
+const merge = o => { const f = fresh(), s = { ...f, ...o, set: { ...f.set, ...o.set }, fast: { ...f.fast, ...o.fast } }; if (!Array.isArray(s.ki)) s.ki = []; if (!(o.set && o.set.dz) && !s.set.design) s.set.design = 'herbst'; return s };
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), HOME = navigator.standalone === true || matchMedia('(display-mode:standalone)').matches;
 const NAT = window.JustFoodNative || null;
 let S = fresh();

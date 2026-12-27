@@ -123,3 +123,4 @@ html[data-d]:not([data-d=""]) .by{color:var(--ink)}
 .fp{display:flex;gap:8px;padding:0 0 12px;flex-wrap:wrap}.fp button{flex:1;min-height:44px;padding:0 8px;border-radius:12px;background:var(--soft);font-weight:600;font-size:14px;white-space:nowrap;text-align:center}.fp button.on{background:var(--pri);color:var(--on)}
 .fp label{display:flex;align-items:center;gap:6px;flex:1 0 96px}.fp input{width:100%;min-width:0;min-height:44px;border-radius:12px;padding:0 10px;border:1.5px solid var(--line);background:var(--bg);text-align:right}
 .btn:disabled{opacity:.55}
+.fe{display:flex;flex-direction:column}.fe b{font-size:30px;line-height:1.2}

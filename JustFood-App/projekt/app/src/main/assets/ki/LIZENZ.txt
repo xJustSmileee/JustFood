@@ -1,6 +1,7 @@
 Essens-Erkennung in JustFood
 
 essen.onnx: Bildteil von google/siglip2-base-patch16-224 (Google, Apache-2.0), nach ONNX umgewandelt von onnx-community (vision_model_q4.onnx). Unveraendert, nur umbenannt.
+Mengen-Schaetzung: trainiert mit Nutrition5k (Google Research, CC BY 4.0, https://github.com/google-research-datasets/Nutrition5k).
 ort.*: onnxruntime-web 1.31.1 (Microsoft, MIT). Unveraendert, nur umbenannt.
 
 ===== MIT License (onnxruntime) =====

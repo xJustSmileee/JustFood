@@ -42,9 +42,9 @@ KV=hashlib.sha256(b''.join(hashlib.sha256((K/n).read_bytes()).digest() for n in 
 AK=R.parent/'JustFood-App/projekt/app/src/main/assets/ki'; AK.mkdir(parents=True,exist_ok=True)
 for n in KN+('LIZENZ.txt',): shutil.copyfile(K/n,AK/n)
 icon=f'<link rel="icon" href="{img["logo"]}">' if 'logo' in img else ''
-js='\n'.join(['const IMG='+json.dumps(img)+';','const KIN='+rd('ki/namen.json')+',KI='+json.dumps({'v':KV,'files':KF})+',MEHR='+json.dumps(chr(10).join('|'.join(l.split('|')[:5]) for l in rd('gerichte.txt').split(chr(10)) if l),ensure_ascii=False)+';',rd('core.js').replace("'use strict';","",1),rd('data.js'),rd('app.js'),rd('foto.js')]).replace('</script','<\\/script')
+js='\n'.join(['const IMG='+json.dumps(img)+';','const KIN='+rd('ki/namen.json')+',KIG='+rd('ki/menge.json')+',KI='+json.dumps({'v':KV,'files':KF})+',MEHR='+json.dumps(chr(10).join('|'.join(l.split('|')[:5]) for l in rd('gerichte.txt').split(chr(10)) if l),ensure_ascii=False)+';',rd('core.js').replace("'use strict';","",1),rd('data.js'),rd('app.js'),rd('foto.js')]).replace('</script','<\\/script')
 (R.parent/'JustFood.html').write_text(f'''<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="1.4.0"><title>JustFood</title>{icon}<style>{rd('style.css')}</style></head>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="1.5.0"><title>JustFood</title>{icon}<style>{rd('style.css')}</style></head>
 <body><div id="bg"></div><main id="app"></main><div id="nav"></div><div id="ov"></div><div id="toast" role="status"></div><script>"use strict";
 {js}</script></body></html>''',encoding='utf-8')
 print('ok',len(img),(R.parent/'JustFood.html').stat().st_size)
