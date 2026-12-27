@@ -55,7 +55,7 @@ object Updates {
                     val metered = c.getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered
                     say("da") { put("v", o.getString("version")); put("mb", o.getLong("size") / 1000000); put("neu", o.optString("neu")); put("mobil", metered) }
                 } else { info = null; say("aktuell") }
-            } catch (e: Exception) { Log.w("JustFood", "Update suchen", e); say("offline") }
+            } catch (e: Exception) { Log.w("JustFood", "Update suchen: $e", e); say("offline") }
         }
     }
 
@@ -74,7 +74,7 @@ object Updates {
                 }
                 install(c, f)
             } catch (e: Exception) {
-                Log.w("JustFood", "Update laden", e)
+                Log.w("JustFood", "Update laden: $e", e)
                 file(c).delete()
                 say("fehler")
             } finally { busy = false }
