@@ -65,6 +65,9 @@ class MainActivity : Activity() {
             override fun shouldInterceptRequest(v: WebView, r: WebResourceRequest): WebResourceResponse? {
                 if (r.url.host != HOST) return null
                 if (r.url.path == "/index.html") return WebResourceResponse("text/html", "utf-8", assets.open("index.html"))
+                // Dateien der Essens-Erkennung
+                val m = Regex("/ki/([a-z-]+\\.(js|mjs|wasm|onnx))").matchEntire(r.url.path ?: "")
+                if (m != null) try { return WebResourceResponse("application/octet-stream", null, assets.open("ki/" + m.groupValues[1])) } catch (e: java.io.IOException) { }
                 return WebResourceResponse("text/plain", "utf-8", 404, "Not Found", emptyMap(), ByteArrayInputStream(ByteArray(0)))
             }
             override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean = r.url.host != HOST

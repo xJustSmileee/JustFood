@@ -9,3 +9,7 @@ Privates Ernährungstagebuch mit Fasten, Rezepten, Wochenplan und Auswertungen.
 - `JustFood-App/`: Android-Projekt.
 
 Produktdaten: Open Food Facts (ODbL).
+
+Foto-Erkennung: läuft komplett auf dem Gerät. Modell SigLIP 2 (Google, Apache-2.0) und onnxruntime-web (MIT), siehe `docs/ki/LIZENZ.txt`.
+
+Neue Gerichte: in `src/gerichte.txt` eintragen (letztes Feld: englischer Name), dann mit den Skripten in `src/ki/` die Datei `namen.json` neu berechnen. Dafür braucht man `text_model_int8.onnx` und `tokenizer.json` aus onnx-community/siglip2-base-patch16-224-ONNX im Unterordner `modell`.

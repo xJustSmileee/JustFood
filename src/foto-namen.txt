@@ -1,0 +1,89 @@
+apfel|apple
+banane|banana
+birne|pear
+orange|orange fruit
+mandarine|tangerines
+erdbeere|strawberries
+heidelbeere|blueberries
+beeren|mixed berries
+traube|grapes
+kiwi|kiwi fruit
+mango|mango
+ananas|pineapple
+melone|watermelon slice
+avocado|avocado
+datteln|dates fruit
+tomate|tomato
+gurke|cucumber
+paprika|bell pepper
+karotte|carrots
+brokkoli|broccoli
+blumenkohl|cauliflower
+salat|lettuce leaves
+champignon|mushrooms
+mais|sweet corn
+erbsen|green peas
+kartoffel|boiled potatoes
+suesskartoffel|sweet potato
+reis|bowl of white rice
+nudeln|plain cooked pasta
+couscous|couscous
+gnocchi|gnocchi
+pommes|french fries
+vollkornbrot|dark whole grain bread
+mischbrot|sliced bread loaf
+toast|toast bread
+broetchen|bread rolls
+brezel|soft pretzel
+croissant|croissant
+knaecke|crispbread
+joghurt|bowl of plain yogurt
+huettenkaese|cottage cheese
+gouda|slices of cheese
+ei|boiled egg
+haehnchen|grilled chicken breast
+rind|steak;filet mignon
+lachs|grilled salmon
+garnelen|shrimp
+schinken|sliced ham
+salami|salami slices
+wiener|wiener sausages
+tofu|tofu cubes
+hummus|hummus
+mandeln|almonds
+walnuss|walnuts
+cashew|cashew nuts
+vollmilchschoko|milk chocolate
+keks|butter biscuits
+eis|ice cream
+gummi|gummy bears
+chips|potato chips
+kuchen|pound cake
+wasser|glass of water
+kaffee|cup of black coffee
+cappuccino|cappuccino
+tee|cup of tea
+osaft|glass of orange juice
+cola|glass of cola
+bier|glass of beer
+wein|glass of wine
+pizza|pizza;pizza margherita
+doener|doner kebab sandwich
+burger|hamburger;cheeseburger
+currywurst|currywurst
+sushi|sushi
+lasagne|lasagna
+bolognese|bolognese meat sauce
+spagbolo|spaghetti bolognese
+carbonara|spaghetti carbonara
+nudelntomate|pasta with tomato sauce
+chili|chili con carne
+gulasch|goulash
+frikadelle|german meat patty frikadelle
+schnitzel|breaded schnitzel
+kaesespaetzle|kaesespaetzle cheese noodles with fried onions
+kartoffelpueree|mashed potatoes
+kartoffelsalat|german potato salad
+nudelauflauf|baked pasta casserole
+huehnersuppe|chicken noodle soup
+linsensuppe|lentil soup

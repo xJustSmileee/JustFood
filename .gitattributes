@@ -1,0 +1,4 @@
+**/ki/*.js binary
+**/ki/*.mjs binary
+**/ki/*.wasm binary
+**/ki/*.onnx binary

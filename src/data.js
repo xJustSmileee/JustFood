@@ -151,7 +151,7 @@ ketchup|Ketchup|sonst|102,23,1.2,0.1,22,0.7,0,1.8|EL:17
 bruehe|Gemüsebrühe|sonst|4,0.6,0.2,0.1,0.3,0,0,0.9|Tasse:250
 curry|Currypaste|sonst|130,13,2.5,7,8,4,0.8,6|EL:15
 `;
-const FOODS = RAW.trim().split('\n').map(l => {
+const FOODS = (RAW.trim() + '\n' + MEHR).split('\n').map(l => {
   const [id, n, cat, k, por] = l.split('|');
   return { id, n, cat, k: k.split(',').map(Number), por: por.split(';').map(p => { const i = p.lastIndexOf(':'); return [p.slice(0, i), +p.slice(i + 1)] }), liq: cat === 'getraenk' || /milch$/.test(id) && id !== 'kokosmilch' };
 });

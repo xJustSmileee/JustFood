@@ -1,0 +1,205 @@
+apfelkuchen|Apfelkuchen|suess|240,34,2.8,10,19,1.6,5,0.3|Stück:130|apple pie;german apple cake
+spareribs|Spareribs|gericht|280,7,20,19,6,0.2,7,1.2|Portion:300|baby back ribs;barbecue spare ribs
+baklava|Baklava|suess|430,46,6.5,24,28,2.5,8,0.4|Stück:50|baklava
+carpaccio|Rindercarpaccio|gericht|175,1,18,11,0.6,0.3,3,0.7|Portion:120|beef carpaccio
+tatar|Rindertatar|gericht|165,1.5,19,9,0.8,0.3,3,1|Portion:150|beef tartare
+rotebetesalat|Rote-Bete-Salat|gericht|85,8,2,4.8,7,2,1,0.6|Portion:200|beet salad;beetroot salad
+beignet|Schmalzgebäck|suess|380,46,6.5,19,15,1.5,6,0.6|Stück:40|beignets with powdered sugar;german quarkbaellchen
+bibimbap|Bibimbap|gericht|130,16,6,4.5,2.5,1.5,1.1,0.8|Schüssel:450|bibimbap
+brotauflauf|Brotauflauf, süß|suess|215,29,6,8,16,1.2,3.5,0.5|Portion:200|bread pudding
+burrito|Burrito|gericht|190,22,9,7,1.5,2.5,2.8,1|Stück:300|burrito;breakfast burrito
+bruschetta|Bruschetta|gericht|190,24,5,8,3,2,1.2,1|Stück:50|bruschetta with tomatoes
+caesarsalat|Caesar Salad|gericht|150,6,8,10.5,1.5,1.5,2.5,0.9|Portion:300|caesar salad
+cannoli|Cannoli|suess|340,37,7,18,19,1,8,0.3|Stück:80|cannoli
+caprese|Tomate-Mozzarella|gericht|165,2.5,9,13,2.3,0.8,6.5,0.5|Portion:250|caprese salad with tomato and mozzarella
+karottenkuchen|Karottenkuchen|suess|370,43,4.5,20,30,1.5,6,0.6|Stück:110|carrot cake
+ceviche|Ceviche|gericht|85,5,13,1.3,2,0.7,0.3,0.8|Portion:200|ceviche
+kaesekuchen|Käsekuchen|suess|270,27,8,14.5,19,0.5,8,0.3|Stück:140|cheesecake;german baked cheesecake
+kaeseplatte|Käseplatte|gericht|330,6,20,25,4,0.5,16,1.7|Portion:150|cheese plate
+haehnchencurry|Hähnchencurry mit Soße|gericht|130,5,12,7,2.5,1,3,0.8|Portion:300|chicken curry;butter chicken
+quesadilla|Quesadilla mit Hähnchen|gericht|255,22,14,12.5,1.5,1.5,6,1.3|Portion:200|chicken quesadilla
+wings|Chicken Wings|gericht|250,5,21,16.5,2,0.2,4.5,1.4|6 Stück:200|chicken wings
+schokokuchen|Schokoladenkuchen|suess|390,46,5.5,20,33,2.5,9,0.5|Stück:110|chocolate cake
+mousse|Mousse au Chocolat|suess|300,25,5,20,22,2,12,0.15|Portion:120|chocolate mousse
+churros|Churros|suess|400,45,5,22,14,1.5,5,0.6|Portion:100|churros
+muschelsuppe|Muschelsuppe, cremig|gericht|85,8,4,4.2,1.5,0.6,2,0.8|Teller:350|clam chowder
+clubsandwich|Club-Sandwich|gericht|230,19,13,11.5,2.5,1.5,3,1.2|Stück:280|club sandwich
+krabbenfrikadelle|Krabbenfrikadelle|gericht|210,11,14,12,1,0.6,2.5,1.2|Stück:90|crab cakes
+cremebrulee|Crème brûlée|suess|300,22,4,22,21,0,13,0.1|Portion:130|creme brulee
+croque|Croque Madame|gericht|250,18,14,13.5,2.5,1,7,1.5|Stück:220|croque madame
+cupcake|Cupcake|suess|400,52,4,19.5,38,0.8,9,0.5|Stück:80|cupcakes with frosting
+gefuellteeier|Gefüllte Eier|gericht|215,1.5,11.5,18,1,0,4.5,0.8|Hälfte:35|deviled eggs
+donut|Donut|suess|420,49,5.5,22,22,1.5,9,0.8|Stück:60|donuts;glazed doughnut
+teigtaschen|Teigtaschen (Gyoza)|gericht|200,24,8,7.5,2,1.5,2,1.2|6 Stück:150|dumplings;gyoza
+edamame|Edamame|gemuese|120,8,11,5,2.2,5,0.7,0.3|Portion:120|edamame
+eggsbenedict|Eier Benedict|gericht|240,13,11,16,1.5,0.7,7,1.2|Portion:250|eggs benedict
+schnecken|Schnecken in Kräuterbutter|gericht|250,3,14,20,0.3,0.3,12,1|Portion:80|escargots
+falafel|Falafel|gericht|280,26,10,14,2,6,1.7,1.2|Stück:25;Portion:125|falafel
+backfisch|Backfisch mit Pommes|gericht|215,20,9.5,10.5,0.7,1.8,1.5,0.8|Portion:400|fish and chips
+foiegras|Gänseleber|gericht|460,4,11,44,1,0,17,1.5|Portion:60|foie gras
+zwiebelsuppe|Zwiebelsuppe mit Käse|gericht|75,6.5,3.5,3.8,2.5,0.7,2.2,0.9|Teller:350|french onion soup
+armeritter|Arme Ritter|gericht|240,30,8,9.5,11,1.3,3.5,0.7|Portion:180|french toast
+calamari|Calamari, frittiert|gericht|215,16,13,11,0.5,0.7,1.6,1.1|Portion:180|fried calamari;fried squid rings
+bratreis|Gebratener Reis|gericht|165,25,5.5,4.5,1,1,0.8,0.9|Teller:350|fried rice
+frozenyogurt|Frozen Yogurt|suess|130,23,3.5,2.7,20,0.5,1.7,0.1|Becher:150|frozen yogurt
+knoblauchbrot|Knoblauchbrot|brot|350,42,8,16,2.5,2.5,8,1.2|Scheibe:30|garlic bread
+griechsalat|Griechischer Salat|gericht|105,4,3.5,8.5,3.3,1.3,3.5,0.9|Portion:300|greek salad
+kaesetoast|Käsetoast|gericht|330,28,13,18.5,3.5,1.5,10,1.5|Stück:110|grilled cheese sandwich
+guacamole|Guacamole|fett|155,3,1.8,14.5,1,5.5,2,0.7|EL:25;Portion:100|guacamole
+sauerscharf|Sauer-Scharf-Suppe|gericht|45,5,3,1.4,1.5,0.6,0.3,1|Schüssel:300|hot and sour soup
+hotdog|Hotdog|gericht|260,22,9.5,15,4,1.2,5,1.7|Stück:150|hot dog
+huevos|Huevos Rancheros|gericht|150,13,7.5,7.5,2,2.5,2.2,0.8|Portion:300|huevos rancheros
+hummersuppe|Hummersuppe|gericht|105,5,4.5,7.5,2,0.3,4.5,0.9|Teller:300|lobster bisque
+hummerbroetchen|Hummerbrötchen|gericht|225,20,12,10.5,3,1,3,1.1|Stück:200|lobster roll sandwich
+macncheese|Käse-Makkaroni|gericht|190,20,8,8.5,2,1,5,0.9|Teller:300|macaroni and cheese
+macaron|Macaron|suess|430,54,8,20,48,2.5,6,0.1|Stück:18|macarons
+misosuppe|Misosuppe|gericht|30,2.5,2.2,1.1,0.8,0.5,0.2,1.1|Schale:250|miso soup
+muscheln|Miesmuscheln|gericht|95,4,11,3.5,0.5,0.2,1,0.9|Portion ohne Schale:200|mussels
+nachos|Nachos mit Käse|gericht|310,30,8.5,17,2,3.5,6,1.3|Portion:200|nachos
+omelett|Omelett|gericht|165,1.2,11.5,12.5,0.8,0.2,4,0.7|Portion:180|omelette
+zwiebelringe|Zwiebelringe|gericht|330,36,4.5,18,4,2.2,2.5,1|Portion:120|onion rings
+austern|Austern|gericht|70,4,8.5,2,0.3,0,0.5,0.8|6 Stück:90|oysters
+padthai|Pad Thai|gericht|165,21,8,5.3,4.5,1.2,1,1|Teller:400|pad thai
+paella|Paella|gericht|145,17,8.5,4.4,1,1,1,0.8|Teller:400|paella
+pancakes|Pancakes|suess|230,32,6.5,8,9,1,2.5,0.9|Stück:50|pancakes with syrup
+pannacotta|Panna Cotta|suess|240,18,2.8,17.5,17,0.2,11,0.1|Portion:130|panna cotta
+ente|Ente, knusprig|gericht|290,3,20,22,2,0,6.5,1|Portion:180|peking duck;roast duck
+pho|Pho|gericht|60,7.5,4.8,1.2,0.7,0.4,0.4,0.8|Schüssel:600|pho noodle soup
+kotelett|Schweinekotelett|gericht|215,1,25,12,0,0,4.2,0.7|Stück:180|pork chop
+poutine|Poutine|gericht|215,22,5.5,11.5,0.8,2,5,0.9|Portion:350|poutine fries with gravy and cheese curds
+roastbeef|Roastbeef|gericht|200,0.5,26,10.5,0,0,4.3,0.6|Portion:180|prime rib;roast beef
+pulledpork|Pulled-Pork-Burger|gericht|220,22,13,8.8,8,1.2,2.8,1.2|Stück:250|pulled pork sandwich
+ramen|Ramen|gericht|90,10,5,3.3,0.8,0.7,1,1|Schüssel:600|ramen
+ravioli|Ravioli mit Soße|gericht|155,20,6.5,5.3,2.5,1.6,2.3,0.9|Teller:350|ravioli
+redvelvet|Red-Velvet-Torte|suess|380,46,4.2,20,34,0.8,9,0.6|Stück:120|red velvet cake
+risotto|Risotto|gericht|145,20,4,5.2,0.8,0.8,2.8,0.8|Teller:350|risotto
+samosa|Samosa|gericht|280,30,5.5,15,2.5,3,3,1|Stück:80|samosa
+sashimi|Sashimi|gericht|145,0,22,6.2,0,0,1.3,0.2|Portion:150|sashimi
+jakobsmuscheln|Jakobsmuscheln, gebraten|gericht|130,3.5,18,4.8,0.2,0,1.5,0.9|Portion:120|scallops
+algensalat|Algensalat|gericht|80,9,1.6,3.8,5.5,2,0.5,2|Portion:100|seaweed salad
+garnelengrits|Garnelen mit Maisgrieß|gericht|130,11,8,6,0.7,0.8,2.6,0.8|Teller:350|shrimp and grits
+fruehlingsrolle|Frühlingsrolle|gericht|215,25,5.5,10,2.5,2,1.6,1|Stück:70|spring rolls
+erdbeerkuchen|Erdbeerkuchen|suess|200,29,3,7.5,18,1.5,4,0.2|Stück:150|strawberry shortcake;german strawberry cake
+taco|Tacos|gericht|215,18,11,10.7,1.5,2.5,4,0.9|Stück:110|tacos
+takoyaki|Takoyaki|gericht|180,20,8,7.5,2,0.8,1.6,1.1|6 Stück:150|takoyaki
+tiramisu|Tiramisu|suess|290,28,5.5,17,18,0.6,10,0.2|Portion:150|tiramisu
+thunfischtatar|Thunfischtatar|gericht|150,3,19,6.7,1,1,1.1,0.9|Portion:140|tuna tartare
+waffel|Waffel|suess|310,38,7,14.5,12,1.2,6,0.7|Stück:80|waffles
+bratwurst|Bratwurst|gericht|290,1,14,25.5,0.5,0,9.5,1.9|Stück:120|grilled german bratwurst sausage
+weisswurst|Weißwurst|gericht|265,0.5,12,24,0.3,0,9,1.8|Stück:75|bavarian white sausage weisswurst
+leberkaese|Leberkäse|gericht|290,1,12.5,26.5,0.6,0,10,1.9|Scheibe:130|german leberkaese meatloaf slice
+maultaschen|Maultaschen|gericht|190,20,9,8,1.2,1.5,2.8,1.3|Portion:250|swabian maultaschen
+roulade|Rinderroulade mit Soße|gericht|135,3,16,6.5,1.3,0.4,2.4,1|Stück:220|german beef roulade with gravy
+sauerbraten|Sauerbraten mit Soße|gericht|140,5,18,5.3,3.5,0.3,2,0.9|Portion:250|german sauerbraten pot roast with gravy
+schweinebraten|Schweinebraten mit Soße|gericht|175,2,20,9.5,0.6,0.2,3.4,0.9|Portion:220|german roast pork with gravy
+kloesse|Klöße|beilage|115,24,2.5,0.6,0.7,1.6,0.2,0.9|Stück:100|german potato dumplings knoedel
+semmelknoedel|Semmelknödel|beilage|180,27,6.5,4.6,2.2,1.5,1.9,1|Stück:110|bread dumplings semmelknoedel
+sauerkraut|Sauerkraut|gemuese|25,2.5,1.5,0.4,1.8,2.5,0.1,1.2|Portion:150|sauerkraut
+rotkohl|Rotkohl, gekocht|gemuese|60,9.5,1.4,1.4,8,2.3,0.5,0.7|Portion:150|braised red cabbage
+spaetzle|Spätzle|beilage|165,29,6.5,2.3,0.8,1.5,0.7,0.6|Portion:200|spaetzle egg noodles
+schupfnudeln|Schupfnudeln, gebraten|beilage|190,30,4.2,5.4,1,2,1.2,1|Portion:250|fried schupfnudeln finger shaped potato dumplings
+bratkartoffeln|Bratkartoffeln|beilage|140,18,3,6,1,2.2,1.4,0.7|Portion:250|german pan fried potatoes with onions
+kartoffelpuffer|Kartoffelpuffer|gericht|215,23,3.8,11.8,1.2,2.3,1.4,0.9|Stück:70|german potato pancakes reibekuchen
+kartoffelgratin|Kartoffelgratin|gericht|140,13,4,8,1.7,1.4,4.8,0.7|Portion:250|potato gratin
+ofenkartoffel|Ofenkartoffel mit Quark|gericht|95,14,4.2,2.2,1.8,1.6,1.3,0.4|Portion:350|baked potato with sour cream
+wedges|Kartoffelecken|beilage|160,24,2.8,5.5,0.8,2.8,0.7,0.8|Portion:180|potato wedges
+kohlroulade|Kohlroulade|gericht|105,5.5,7,5.9,2.5,1.4,2.3,0.9|Stück:250|german stuffed cabbage roll
+klopse|Königsberger Klopse|gericht|150,6,9.5,9.7,1,0.4,4.2,1|Portion:300|meatballs in white caper sauce koenigsberger klopse
+koettbullar|Hackbällchen in Soße|gericht|190,7,11.5,13,1.5,0.6,5,1.1|Portion:250|swedish meatballs in gravy
+geschnetzeltes|Geschnetzeltes in Rahmsoße|gericht|140,3.5,14.5,7.5,1.2,0.4,3.8,0.8|Portion:300|sliced meat in creamy mushroom sauce geschnetzeltes
+jaegerschnitzel|Jägerschnitzel mit Soße|gericht|185,10,13.5,10,1.2,0.8,3.3,1|Portion:300|schnitzel with mushroom gravy jaegerschnitzel
+cordonbleu|Cordon bleu|gericht|235,11,18,13,0.8,0.6,4.8,1.4|Stück:180|cordon bleu
+frikassee|Hühnerfrikassee|gericht|105,4.5,10.5,5,1.2,0.8,2.4,0.8|Portion:350|german chicken fricassee
+haehnchenkeule|Hähnchenkeule, gegrillt|gericht|215,0.5,25,12.5,0,0,3.5,0.8|Stück ohne Knochen:130|roasted chicken leg;half roast chicken
+nuggets|Chicken Nuggets|gericht|250,18,14.5,13.5,0.6,1,2,1.2|6 Stück:110|chicken nuggets
+fischstaebchen|Fischstäbchen|gericht|210,18,12.5,9.8,0.8,1,1,0.9|Stück:28|fish sticks;fish fingers
+fischfilet|Fischfilet, gebraten|gericht|140,3,19,5.8,0.2,0.2,0.9,0.7|Stück:150|pan fried white fish fillet
+fischbroetchen|Fischbrötchen|gericht|225,24,10,9.5,4,1.5,1.7,1.5|Stück:180|german fish sandwich with herring
+flammkuchen|Flammkuchen|gericht|240,27,8.5,10.8,2.5,1.4,5.6,1.4|Stück:280|tarte flambee flammkuchen
+quiche|Quiche Lorraine|gericht|270,17,9.5,18.3,2,1,9,1.1|Stück:160|quiche
+salamipizza|Pizza Salami|gericht|255,28,11,11,3,2,4.8,1.6|ganze Pizza:350|pepperoni pizza;salami pizza
+gemuesepizza|Pizza mit Gemüse|gericht|210,27,8.5,7.3,3.2,2.4,3.3,1.1|ganze Pizza:380|vegetable pizza
+lahmacun|Lahmacun|gericht|215,28,9,7.3,2.5,2,2.6,1.2|Stück:200|lahmacun turkish pizza
+doenerteller|Dönerteller|gericht|180,11,12,9.8,1.8,1.6,3.3,1.1|Teller:500|doner kebab plate with fries and salad
+gyros|Gyros|gericht|215,3,19,14,1.2,0.5,4.6,1.3|Portion:200|gyros meat with tzatziki
+moussaka|Moussaka|gericht|135,8,6.5,8.6,3,1.6,3.5,0.7|Portion:350|moussaka
+gefuelltepaprika|Gefüllte Paprika|gericht|105,7.5,6.5,5.4,3.2,1.5,2,0.7|Stück:280|stuffed bell peppers
+wrapgef|Wrap, gefüllt|gericht|195,20,10.5,8,2,1.8,2.2,1.1|Stück:220|chicken wrap;filled tortilla wrap
+sandwich|Sandwich|gericht|240,25,11,10.5,3,2,3.8,1.4|Stück:180|sandwich
+belegtesbroetchen|Belegtes Brötchen|gericht|270,32,12,10.2,2.2,1.9,4.8,1.6|Hälfte:60;Stück:120|bread roll with cheese and ham
+kaesebrot|Käsebrot|gericht|275,28,13.5,11.8,1.8,4,7,1.4|Scheibe:80|slice of bread with cheese
+wurstbrot|Wurstbrot|gericht|260,28,10.5,11.5,1.8,4,4,1.7|Scheibe:80|slice of bread with salami or sausage
+avocadobrot|Avocadobrot|gericht|205,22,5.5,9.8,1.6,6.5,1.5,0.9|Scheibe:120|avocado toast
+marmeladenbrot|Marmeladenbrot|gericht|255,49,5,3.8,19,3,2.1,0.8|Scheibe:75|bread with jam and butter
+spiegelei|Spiegelei|gericht|195,0.7,13,15.5,0.4,0,4.2,0.5|Stück:50|fried egg sunny side up
+ruehrei|Rührei|gericht|165,1.3,11,12.9,1,0,4.6,0.6|Portion:150|scrambled eggs
+shakshuka|Shakshuka|gericht|90,4.5,5.5,5.4,3.4,1.2,1.3,0.7|Portion:300|shakshuka
+porridge|Haferbrei|gericht|100,14,4,2.8,3.5,1.7,1,0.1|Schale:300|bowl of oatmeal porridge
+joghurtmuesli|Joghurt mit Müsli und Obst|gericht|125,18,4.7,3.3,9,2.2,1.2,0.1|Schale:280|yogurt with granola and fruit
+cornflakes|Cornflakes mit Milch|gericht|130,23,3.8,1.9,7,0.8,1,0.5|Schale:250|cornflakes with milk
+smoothie|Smoothie|gericht|60,13,0.8,0.4,11,1.4,0.1,0|Glas:300|fruit smoothie in a glass
+smoothiebowl|Smoothie-Bowl|gericht|115,18,2.6,3.2,11,3,0.8,0.05|Schale:350|smoothie bowl with toppings
+milchreis|Milchreis|suess|125,20,3.6,3.2,9,0.2,2,0.1|Schale:250|german rice pudding with cinnamon
+griessbrei|Grießbrei|suess|115,16.5,3.9,3.5,8.5,0.4,2.2,0.1|Schale:250|semolina pudding
+kaiserschmarrn|Kaiserschmarrn|suess|225,28,7,9,12,0.9,4.2,0.3|Portion:250|kaiserschmarrn shredded pancake
+pfannkuchen|Pfannkuchen, dünn|suess|200,25,6.8,8,6,0.9,3,0.4|Stück:90|crepes;thin german pancakes
+pudding|Schokopudding|suess|125,18.5,3.4,4,14.5,0.8,2.5,0.12|Becher:150|chocolate pudding
+gruetze|Rote Grütze|suess|95,21,0.6,0.2,17,1.6,0,0|Schale:150|red berry compote rote gruetze
+apfelstrudel|Apfelstrudel|suess|230,33,3,9.2,17,1.8,4.5,0.3|Stück:150|apple strudel
+schwarzwaelder|Schwarzwälder Kirschtorte|suess|280,29,3.7,16,22,1.1,10,0.15|Stück:140|black forest cake
+sahnetorte|Sahnetorte|suess|310,31,4,18.8,23,0.8,11.5,0.2|Stück:130|cream layer cake
+streuselkuchen|Streuselkuchen|suess|380,52,5.5,16.3,23,1.6,9,0.4|Stück:90|german crumb cake streuselkuchen
+bienenstich|Bienenstich|suess|350,38,6,19,21,1.3,10,0.4|Stück:110|bienenstich almond cream cake
+pflaumenkuchen|Pflaumenkuchen|suess|190,31,3.5,5.3,16,1.8,2.8,0.3|Stück:130|german plum cake
+muffin|Muffin|suess|390,49,5.5,18.8,27,1.4,4,0.7|Stück:85|muffin
+brownie|Brownie|suess|430,49,5.5,23,36,2.5,11,0.4|Stück:60|brownie
+cookie|Cookie mit Schokostückchen|suess|490,61,5.8,24,34,2.5,12,0.8|Stück:35|chocolate chip cookies
+plaetzchen|Plätzchen|suess|475,60,6.5,22.5,27,1.8,12,0.3|Stück:12|german christmas cookies
+lebkuchen|Lebkuchen|suess|390,63,6.5,11.8,38,3,3.5,0.3|Stück:45|gingerbread lebkuchen
+stollen|Christstollen|suess|390,52,6,16.5,28,2.8,8.5,0.4|Scheibe:60|christmas stollen
+berliner|Berliner|suess|340,45,6.5,14.3,17,1.6,5,0.7|Stück:70|berliner jelly doughnut krapfen
+zimtschnecke|Zimtschnecke|suess|360,49,6.5,14.7,20,1.9,7,0.7|Stück:90|cinnamon roll
+puddingteilchen|Plunderteilchen|suess|350,42,5.5,17.3,17,1.4,9,0.6|Stück:100|danish pastry
+eisbecher|Eisbecher mit Sahne|suess|215,23,3.2,12.2,20.5,0.6,8,0.12|Becher:250|ice cream sundae with whipped cream
+obstsalat|Obstsalat|obst|60,13,0.8,0.3,11.5,1.9,0,0|Schale:200|fruit salad
+himbeere|Himbeeren|obst|45,5,1.2,0.4,4.8,6,0,0|Handvoll:60|raspberries
+kirsche|Kirschen|obst|62,13.5,1,0.3,12.5,1.6,0.1,0|Handvoll:100|cherries
+pfirsich|Pfirsich|obst|42,9,0.9,0.2,8,1.7,0,0|Stück:130|peach
+pflaume|Pflaume|obst|48,10.2,0.7,0.2,9,1.6,0,0|Stück:40|plums
+gemsalat|Gemischter Salat mit Dressing|gericht|70,4.5,1.3,5,3,1.4,0.6,0.5|Portion:200|mixed green salad
+haehnchensalat|Salat mit Hähnchen|gericht|105,4,9.5,5.4,2.4,1.3,1.1,0.7|Portion:350|salad with grilled chicken
+nudelsalat|Nudelsalat|gericht|195,20,5,10.3,2.5,1.4,1.7,0.9|Portion:200|pasta salad
+krautsalat|Krautsalat|gericht|95,7.5,1.1,6.5,6.5,1.9,0.7,0.7|Portion:150|coleslaw
+gurkensalat|Gurkensalat|gericht|45,3.2,0.9,3,2.7,0.6,1.2,0.5|Portion:150|german cucumber salad
+ofengemuese|Ofengemüse|gericht|85,8,2,4.7,4.8,2.6,0.7,0.5|Portion:300|roasted vegetables
+gemuesepfanne|Gemüsepfanne|gericht|75,7,2.6,3.6,4,2.5,0.5,0.8|Portion:300|stir fried vegetables
+spargel|Spargel|gemuese|20,2.2,2,0.2,2,1.4,0,0.01|Portion:400|white asparagus;green asparagus
+rosenkohl|Rosenkohl|gemuese|40,3.6,4,0.4,2.6,4.2,0.1,0.02|Portion:200|brussels sprouts
+gruenebohnen|Grüne Bohnen|gemuese|33,4.2,2.2,0.2,2,3,0,0.01|Portion:200|green beans
+rahmspinat|Rahmspinat|gemuese|65,3.5,2.8,4.2,1.8,1.9,2.4,0.8|Portion:200|creamed spinach
+gemuesesuppe|Gemüsesuppe|gericht|40,5,1.6,1.3,2.3,1.6,0.3,0.7|Teller:350|vegetable soup
+tomatensuppe|Tomatensuppe|gericht|55,6.5,1.3,2.5,5,1,1.2,0.8|Teller:350|tomato soup
+kuerbissuppe|Kürbissuppe|gericht|60,6.5,1.2,3.1,3.4,1.4,1.8,0.7|Teller:350|pumpkin soup
+kartoffelsuppe|Kartoffelsuppe|gericht|75,8.5,2.6,3.2,1.3,1.2,1.3,0.8|Teller:350|german potato soup
+erbsensuppe|Erbseneintopf|gericht|85,9.5,5.4,2.4,1.4,3,0.9,0.9|Teller:350|split pea soup
+asianudeln|Gebratene Nudeln|gericht|165,22,6,5.6,2.3,1.5,0.9,1.1|Teller:400|chow mein fried noodles
+nudelnsahne|Nudeln in Sahnesoße|gericht|190,20,6,9.6,1.6,1.2,5.4,0.7|Teller:400|pasta in cream sauce;fettuccine alfredo
+nudelnpesto|Nudeln mit Pesto|gericht|225,27,6.5,9.9,1.3,1.9,1.7,0.7|Teller:350|pasta with green pesto
+nudelngarnelen|Nudeln mit Garnelen|gericht|150,18,8.5,4.6,1.4,1.3,1.1,0.8|Teller:400|pasta with shrimp
+currymitreis|Curry mit Reis|gericht|140,18,7,4.3,1.8,1.1,1.9,0.7|Teller:450|curry with rice
+gemuesecurry|Gemüsecurry|gericht|90,8,2.5,5.2,3.2,2.2,3.2,0.8|Portion:300|vegetable curry
+pokebowl|Poke-Bowl|gericht|140,16,8,4.6,2.8,1.6,0.8,0.8|Schüssel:450|poke bowl
+burgerpommes|Burger mit Pommes|gericht|230,24,10,10.3,3.5,2,3.5,1.1|Portion:350|burger with french fries
+chickenburger|Chicken-Burger|gericht|245,26,12,10.2,4,1.6,2,1.3|Stück:200|fried chicken burger
+wokreis|Hähnchen mit Reis und Gemüse|gericht|125,15,9,3.1,1.5,1.3,0.6,0.7|Teller:450|chicken with rice and vegetables
+schnitzelpommes|Schnitzel mit Pommes|gericht|210,19,12,9.3,0.8,1.8,1.6,0.9|Teller:400|schnitzel with french fries
+raclette|Raclette-Pfännchen|gericht|210,8,11,15,1.3,1,8.8,1.4|Pfännchen:120|raclette melted cheese
+kaesefondue|Käsefondue mit Brot|gericht|255,20,13.5,12.3,1.2,1,7.4,1.4|Portion:300|cheese fondue
+popcorn|Popcorn, süß|suess|430,70,7,12,30,8,1.5,0.1|Schale:50|popcorn
+salzstangen|Salzstangen|suess|385,74,10.5,4.5,2.5,4,0.6,4|Handvoll:25|pretzel sticks
+schokoriegel|Schokoriegel|suess|480,61,5.5,23,50,1.5,12,0.4|Stück:50|chocolate bar
+latte|Latte Macchiato|getraenk|50,4.4,3,2.2,4.4,0,1.4,0.1|Glas:300|latte macchiato
+kakao|Kakao|getraenk|78,10.5,3.4,2.4,10,0.5,1.5,0.12|Tasse:200|hot chocolate drink
+eiskaffee|Eiskaffee|getraenk|95,11,2.3,4.6,10.5,0,3,0.09|Glas:300|iced coffee with cream
+weizen|Weizenbier|getraenk|45,3.2,0.6,0,0.3,0,0,0|Glas:500|glass of wheat beer
+sekt|Sekt|getraenk|80,3,0.2,0,2.5,0,0,0|Glas:100|glass of sparkling wine
