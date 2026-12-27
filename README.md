@@ -18,4 +18,4 @@ Mengen- und Kalorienschätzung: `src/ki/menge.json`, trainiert mit Nutrition5k (
 
 Deutsche Gerichte: `namen.json` wurde mit 264 freien Fotos von Wikimedia Commons angepasst (Skript 8, Urheber in `src/ki/bildnachweis.txt`). Nach einer Neuberechnung mit Skript 1 und 2 muss Skript 8 noch einmal laufen.
 
-Jedes Gerät lernt zusätzlich aus den eigenen Einträgen (Feld `ki` im Speicher, nur Zahlen, keine Fotos). Mengen lernt es für Teller, Schüssel, Hand, Becher und Verpackung getrennt. Bei Hand, Becher und Verpackung zählt die übliche Portion stärker als das Bild, dieser Wert ist geschätzt und nicht gemessen.
+Jedes Gerät lernt zusätzlich aus den eigenen Einträgen (Feld `ki` im Speicher, nur Zahlen, keine Fotos). Mengen lernt es getrennt für Teller, Schüssel, ohne Teller, Becher und Verpackung. Ohne Teller zählt die übliche Portion stärker als das Bild. Geprüft mit `src/ki/9-ohne-teller-messen.py` an ECUSTFD (CC BY 4.0), SNAPMe (USDA, CC BY-SA 4.0, nur Test) und SimpleFood45 (CC BY-NC-ND 4.0, nur Test): Kalorienfehler bei losem Essen im Alltag 35 % statt 75 %, über alle Alltagsfotos rund 55 %.

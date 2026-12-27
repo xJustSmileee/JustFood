@@ -31,8 +31,11 @@ const kiMem = new Map(), kiOpen = t => { let r = kiMem.get(t); if (!r) { try { c
 const dot = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s };
 const kiNear = s => 1 / (1 + Math.exp((KIG.mid - s) / KIG.wid));
 // Worin das Essen ist. Zahl = wie stark das Bild zählt: ohne Teller fehlt der Größenvergleich, dann zählt die übliche Portion mehr
-const FOT = 'Was isst du?', FOO = { t: ['Teller', 1], s: ['Schüssel', 1], h: ['Hand', .3], b: ['Becher', .3], v: ['Verpackung', .3] };
-const foGuess = f => { for (let i = S.ki.length; i--;) if (S.ki[i].i === f.id && FOO[S.ki[i].o]) return S.ki[i].o; return f.liq ? 'b' : /suppe|eintopf|müsli|bowl|haferbrei|cornflakes|milchreis|grießbrei/i.test(f.n) ? 's' : 't' };
+const FOT = 'Was isst du?', FOO = { t: ['Teller', 1], s: ['Schüssel', 1], h: ['Ohne Teller', .3], b: ['Becher', .3], v: ['Verpackung', .3] };
+// Gemessen mit ECUSTFD, SNAPMe und SimpleFood45: bei Stückware auf dem Teller zählt das Bild halb, Obst liegt meist lose
+const foStk = f => /^(Stück|Scheibe|Hälfte|Kugel|Filet|Riegel)/.test((f.por[0] || [''])[0]) || /^(apfel|banane)$/.test(f.id), foMix = (f, o) => o === 't' && foStk(f) ? .5 : FOO[o][1];
+const FOLOS = /^(apfel|banane|orange|mandarine|birne|pfirsich|pflaume|kiwi|avocado|mango|croissant|brezel)$/;
+const foGuess = f => { for (let i = S.ki.length; i--;) if (S.ki[i].i === f.id && FOO[S.ki[i].o]) return S.ki[i].o; return f.liq ? 'b' : FOLOS.test(f.id) ? 'h' : /suppe|eintopf|müsli|bowl|haferbrei|cornflakes|milchreis|grießbrei/i.test(f.n) ? 's' : 't' };
 function kiLearn(id, g, b, c, code, o) {
   if (!(g > 0) || !(b > 0)) return; S.ki.push({ i: id, g: Math.round(g), b: Math.round(b), c: c ? 1 : 0, o, e: code });
   const same = S.ki.filter(x => x.i === id && x.o === o); if (same.length > 12) S.ki.splice(S.ki.indexOf(same[0]), 1); while (S.ki.length > 300) S.ki.shift();
@@ -40,7 +43,7 @@ function kiLearn(id, g, b, c, code, o) {
 // Menge: gelernte Schätzung aus dem Bild, gemischt mit der üblichen Portion und deinen eigenen Korrekturen
 const foTyp = f => f.por[0] ? f.por[0][1] : 100;
 function kiGram(f, est, share = 1, dens = f.k[0], o = 't') {
-  const typ = foTyp(f), mix = KIG.mix * FOO[o][1]; if (f.liq) return typ; const g = Math.exp((1 - KIG.al) * Math.log(est.g) + KIG.al * Math.log(est.kcal / Math.max(.1, dens / 100)));
+  const typ = foTyp(f), mix = KIG.mix * foMix(f, o); if (f.liq) return typ; const g = Math.exp((1 - KIG.al) * Math.log(est.g) + KIG.al * Math.log(est.kcal / Math.max(.1, dens / 100)));
   return Math.exp(mix * Math.log(clamp(g * share, typ * (typ < 200 ? KIG.lo : .3), typ * (typ < 200 ? KIG.hi : 2))) + (1 - mix) * Math.log(typ));
 }
 // Jede Art lernt für sich, ältere Einträge ohne Angabe gelten für alle
@@ -73,7 +76,7 @@ async function kiSee(src, w, h) {
 let kiW = null; const kiHead = () => kiW || (kiW = new Float32Array(Uint8Array.from(atob(KIG.w), c => c.charCodeAt(0)).buffer));
 const foPor = f => { const p = f.por[0]; if (!p) return [['100 g', 100], ['200 g', 200], ['300 g', 300]]; if (/^ganze/.test(p[0])) return [['halbe', p[1] / 2], ['ganze', p[1]]]; if (/^(Stück|Scheibe|Hälfte|Kugel|Filet|Pfännchen)/.test(p[0])) return [1, 2, 3].map(i => [i + ' ' + p[0].split(/[ ,(]/)[0].replace(/(Hälfte|Scheibe|Kugel)$/, i > 1 ? '$1n' : '$1'), i * p[1]]); return [['klein', p[1] * .7], ['mittel', p[1]], ['groß', p[1] * 1.4]].map(q => [q[0], p[1] < 40 ? Math.max(1, Math.round(q[1])) : Math.round(q[1] / 5) * 5]) };
 let FOP = null;
-const foTxt = () => '≈ ' + fmt(Math.round(foSum()[0] / 5) * 5) + ' kcal', foRange = () => { const k = foSum()[0], h = Object.keys(FO.s).every(i => FO.man[i]) ? 1.15 : KIG.r, r = x => fmt(Math.round(x / 10) * 10); return `wahrscheinlich ${r(k / h)} bis ${r(k * h)}` };
+const foTxt = () => '≈ ' + fmt(Math.round(foSum()[0] / 5) * 5) + ' kcal', foRange = () => { const k = foSum()[0], h = Object.keys(FO.s).every(i => FO.man[i]) ? 1.15 : FO.o === 'h' ? 1.6 : KIG.r, r = x => fmt(Math.round(x / 10) * 10); return `wahrscheinlich ${r(k / h)} bis ${r(k * h)}` };
 const foSum = () => Object.entries(FO.s).reduce((s, [id, g]) => add(s, mul(food(id).k, g / 100)), zero());
 function foOpen() {
   open(FOT, () => {
@@ -123,7 +126,7 @@ Object.assign(A, {
 // Selbst gesuchtes Lebensmittel mit dem Foto verknüpfen, damit es beim nächsten Mal vorgeschlagen wird
 const foodSave0 = A.foodSave; A.foodSave = (...a) => { const p = FOP, x = FX, g = x.g(), ok = p && !x.e && sheets.includes(p.sheet) && g > 0, r = foodSave0(...a); if (ok) { FOP = null; if (food(x.f.id)) { const o = p.o || foGuess(x.f); kiLearn(x.f.id, g, kiGram(x.f, p.est, 1, x.f.k[0], o), true, p.code, o); save() } } return r };
 Object.assign(A, {
-  kiInfo: () => open('Foto-KI', () => { const n = S.ki.length, k = new Set(S.ki.map(x => x.i)).size; return `<p style="margin-bottom:12px">Die Foto-KI läuft nur auf diesem Gerät. Sie wurde mit ${fmt(KIG.n)} Fotos von gewogenem Essen trainiert und lernt aus jedem Foto, das du einträgst. Mengen lernt sie für Teller, Schüssel, Hand, Becher und Verpackung getrennt.</p><div class="note"><b>${n ? `Gelernt aus ${n} ${n === 1 ? 'Eintrag' : 'Einträgen'}, ${k} ${k === 1 ? 'Gericht' : 'verschiedene Gerichte'}` : 'Noch nichts gelernt'}</b><br><span class="mut">Am meisten lernt sie, wenn du ab und zu wiegst und die Gramm einträgst.</span></div><p class="mut sm" style="margin-bottom:12px">Gespeichert werden nur Zahlen, keine Fotos. Das Gelernte ist in deiner Sicherung enthalten.</p>${n ? btn('Gelerntes löschen', 'kiWipe', '', 'd') : ''}<p class="mut sm" style="margin-top:14px">Trainingsdaten: Nutrition5k (Google Research, CC BY 4.0), Food Portion Benchmark (ISSAI, CC BY-NC 4.0) und Fotos von Wikimedia Commons (freie Lizenzen).</p>` }),
+  kiInfo: () => open('Foto-KI', () => { const n = S.ki.length, k = new Set(S.ki.map(x => x.i)).size; return `<p style="margin-bottom:12px">Die Foto-KI läuft nur auf diesem Gerät. Sie wurde mit ${fmt(KIG.n)} Fotos von gewogenem Essen trainiert und lernt aus jedem Foto, das du einträgst. Mengen lernt sie getrennt, je nachdem, worin dein Essen ist.</p><div class="note"><b>${n ? `Gelernt aus ${n} ${n === 1 ? 'Eintrag' : 'Einträgen'}, ${k} ${k === 1 ? 'Gericht' : 'verschiedene Gerichte'}` : 'Noch nichts gelernt'}</b><br><span class="mut">Am meisten lernt sie, wenn du ab und zu wiegst und die Gramm einträgst.</span></div><p class="mut sm" style="margin-bottom:12px">Gespeichert werden nur Zahlen, keine Fotos. Das Gelernte ist in deiner Sicherung enthalten.</p>${n ? btn('Gelerntes löschen', 'kiWipe', '', 'd') : ''}<p class="mut sm" style="margin-top:14px">Trainingsdaten: Nutrition5k (Google Research, CC BY 4.0), Food Portion Benchmark (ISSAI, CC BY-NC 4.0) und Fotos von Wikimedia Commons (freie Lizenzen).</p>` }),
   kiWipe: () => ask('Gelerntes löschen?', 'Die Foto-KI fängt wieder von vorn an. Dein Tagebuch bleibt unverändert.', () => { S.ki = []; kiMem.clear(); close(); upd(); toast('Gelerntes gelöscht') })
 });
 Object.assign(I, {
