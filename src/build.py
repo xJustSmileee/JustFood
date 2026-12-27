@@ -27,6 +27,19 @@ for f in ('rezepte1.png','rezepte2.png','rezepte3.png'):
                     m=w*.006; img[f'r{n}']=enc(im.crop((int(x*w/3+m),int(y*h/3+m),int((x+1)*w/3-m),int((y+1)*h/3-m))),(360,360))
                 n+=1
     else: n+=9
+# Blatt 4 bis 10: je neun Bilder (r22 bis r84), Feldgrenzen am Farbwechsel des Hintergrunds suchen. Blatt 11: ein Bild (r85)
+def cut(im,ax):
+    m=im.convert('RGB') if ax else im.convert('RGB').transpose(Image.TRANSPOSE); L=m.height; px=m.resize((180,L)).load(); r=[0]
+    cs=[x for x in range(180) if min(abs(x-c) for c in (3,60,120,176))<7]
+    for t in (L/3,2*L/3): r.append(max(range(int(t-L*.03),int(t+L*.03)),key=lambda y:sum(abs(px[x,y+3][c]-px[x,y-3][c]) for x in cs for c in range(3))))
+    return r+[L]
+n=22
+for k in range(4,11):
+    im=Image.open(g/f'rezepte{k}.webp').convert('RGB'); X,Y=cut(im,0),cut(im,1)
+    for y in range(3):
+        for x in range(3):
+            s=min(X[x+1]-X[x],Y[y+1]-Y[y])-10; cx,cy=(X[x]+X[x+1])//2,(Y[y]+Y[y+1])//2; img[f'r{n}']=enc(im.crop((cx-s//2,cy-s//2,cx+s//2,cy+s//2)),(360,360),72); n+=1
+img['r85']=enc(Image.open(g/'rezepte11.webp'),(360,360),72)
 for d in ('herbst','mond','zitrus','beere'):
     if (g/f'{d}-a.png').exists():
         im=Image.open(g/f'{d}-a.png'); w=800; img[f'bg-{d}']=enc(im,(w,round(im.height*w/im.width)),80)
@@ -44,7 +57,7 @@ for n in KN+('LIZENZ.txt',): shutil.copyfile(K/n,AK/n)
 icon=f'<link rel="icon" href="{img["logo"]}">' if 'logo' in img else ''
 js='\n'.join(['const IMG='+json.dumps(img)+';','const KIN='+rd('ki/namen.json')+',KIG='+rd('ki/menge.json')+',KI='+json.dumps({'v':KV,'files':KF})+',MEHR='+json.dumps(chr(10).join('|'.join(l.split('|')[:5]) for l in rd('gerichte.txt').split(chr(10)) if l),ensure_ascii=False)+';',rd('core.js').replace("'use strict';","",1),rd('data.js'),rd('app.js'),rd('foto.js')]).replace('</script','<\\/script')
 (R.parent/'JustFood.html').write_text(f'''<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="1.8.0"><title>JustFood</title>{icon}<style>{rd('style.css')}</style></head>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="1.8.1"><title>JustFood</title>{icon}<style>{rd('style.css')}</style></head>
 <body><div id="bg"></div><main id="app"></main><div id="nav"></div><div id="ov"></div><div id="toast" role="status"></div><script>"use strict";
 {js}</script></body></html>''',encoding='utf-8')
 print('ok',len(img),(R.parent/'JustFood.html').stat().st_size)

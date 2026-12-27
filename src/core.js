@@ -102,7 +102,7 @@ function plate(d) {
 }
 const CATC = { obst: '#d9486a', gemuese: '#5b9446', beilage: '#e8cf8e', brot: '#b9793f', milch: '#f8f5ec', eiweiss: '#c9694a', fett: '#d9b13b', suess: '#6d3f2e', getraenk: '#3c86b0', sonst: '#8c5b8c', gericht: '#d98232', eigene: '#8c6bb0' };
 function art(r) {
-  if (typeof IMG !== 'undefined' && IMG[r.id]) return `<img class="art" src="${IMG[r.id]}" alt="">`;
+  if (typeof IMG !== 'undefined' && IMG[r.id]) return `<img class="art" src="${IMG[r.id]}" alt="" loading="lazy" decoding="async">`;
   let h = 7; for (const c of r.id + r.n) h = (h * 31 + c.charCodeAt(0)) >>> 0; const rnd = () => (h = (h * 1103515245 + 12345) >>> 0) / 4294967296;
   const bg = ['#d8c8e8', '#f6d79a', '#c9dfbd', '#f0bcae', '#bcd9e8'][h % 5], big = r.ing.slice().sort((a, b) => b[1] - a[1]); let s = '', a = rnd();
   const tot = big.reduce((x, y) => x + Math.sqrt(y[1]), 0) || 1;
