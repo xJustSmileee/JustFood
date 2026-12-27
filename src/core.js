@@ -18,9 +18,9 @@ const mul = (a, f) => a.map(x => x * f);
 
 /* ---------- Speicher ---------- */
 const KEY = 'justfood.v1';
-const fresh = () => ({ v: 1, p: null, days: {}, body: [], foods: [], fav: [], recs: [], favR: [], tpl: [], fast: { plan: '16', start: null, hist: [] }, plan: null, shop: [], ki: [], set: { theme: 'auto', design: 'herbst', dz: 1, burn: true, online: true, wk: [100, 100, 100, 100, 100, 100, 100], water: 2000, glass: 250, rem: { f: '', m: '', a: '', w: '', k: '' } } });
+const fresh = () => ({ v: 1, p: null, days: {}, body: [], foods: [], fav: [], recs: [], favR: [], no: [], tpl: [], fast: { plan: '16', start: null, hist: [] }, plan: null, shop: [], ki: [], set: { theme: 'auto', design: 'herbst', dz: 1, burn: true, online: true, wk: [100, 100, 100, 100, 100, 100, 100], water: 2000, glass: 250, rem: { f: '', m: '', a: '', w: '', k: '' } } });
 // Aeltere Daten ohne dz bekommen einmalig das Standard-Design, eine spaetere Wahl bleibt erhalten
-const merge = o => { const f = fresh(), s = { ...f, ...o, set: { ...f.set, ...o.set }, fast: { ...f.fast, ...o.fast } }; if (!Array.isArray(s.ki)) s.ki = []; if (!(o.set && o.set.dz) && !s.set.design) s.set.design = 'herbst'; return s };
+const merge = o => { const f = fresh(), s = { ...f, ...o, set: { ...f.set, ...o.set }, fast: { ...f.fast, ...o.fast } }; if (!Array.isArray(s.ki)) s.ki = []; if (!Array.isArray(s.no)) s.no = []; if (!(o.set && o.set.dz) && !s.set.design) s.set.design = 'herbst'; return s };
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), HOME = navigator.standalone === true || matchMedia('(display-mode:standalone)').matches;
 const NAT = window.JustFoodNative || null;
 let S = fresh();
@@ -62,6 +62,12 @@ const sumOf = (d, m) => day(d).f.filter(e => !m || e.m === m).reduce((s, e) => a
 const allFoods = () => S.foods.concat(FOODS);
 const food = id => S.foods.find(f => f.id === id) || FOODS.find(f => f.id === id);
 const allRecs = () => S.recs.concat(RECIPES);
+// Was man nicht mag: STECKT nennt Zutaten, die das Lebensmittel enthalten. Eigene Rezepte bleiben immer sichtbar
+const STECKT = { kichererbsen: ['hummus'], ei: ['spaetzle', 'mayo'], parmesan: ['pesto'], cashew: ['pesto'], schwein: ['speck', 'schinken', 'salami', 'wiener'], rind: ['rindgulasch', 'hack'] };
+const NOG = [['Fleisch und Wurst', 'haehnchen pute rind rindgulasch hack schwein schinken salami wiener speck'], ['Fisch und Meeresfrüchte', 'lachs seelachs thunfisch garnelen'], ['Käse', 'gouda mozzarella feta parmesan huettenkaese frischkaese'], ['Eier', 'ei'], ['Nüsse', 'mandeln walnuss cashew erdnussmus'], ['Hülsenfrüchte', 'linsen rotelinsen kichererbsen kidney weissebohnen erbsen edamame'], ['Pilze', 'champignon']].map(([n, l]) => [n, l.split(' ')]);
+const noSet = () => new Set(S.no.concat(...S.no.map(i => STECKT[i] || [])));
+const likeRecs = () => { const x = noSet(); return S.recs.concat(RECIPES.filter(r => !r.ing.some(([i]) => x.has(i)))) };
+const noNames = () => { const g = NOG.filter(q => q[1].every(i => S.no.includes(i))), l = g.flatMap(q => q[1]); return g.map(q => q[0]).concat(S.no.filter(i => !l.includes(i)).map(i => food(i) ? food(i).n : '').filter(Boolean)) };
 const recipe = id => allRecs().find(r => r.id === id);
 const recN = r => mul(r.ing.reduce((s, [id, g]) => { const f = food(id); return f ? add(s, mul(f.k, g / 100)) : s }, zero()), 1 / r.por);
 function streak() { let d = iso(), n = 0; if (!day(d).f.length) d = addD(d, -1); while (day(d).f.length) { n++; d = addD(d, -1) } return n }

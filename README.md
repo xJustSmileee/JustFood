@@ -1,6 +1,6 @@
 # JustFood
 
-Privates Ernährungstagebuch mit Fasten, Rezepten, Wochenplan und Auswertungen.
+Privates Ernährungstagebuch mit Fasten, 85 Rezepten (Abneigungen lassen sich ausblenden), Wochenplan und Auswertungen.
 
 **Auf dem iPhone:** https://xjustsmileee.github.io/JustFood/ in Safari öffnen, „Teilen“, dann „Zum Home-Bildschirm“.
 
